@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using ABPlayerSuite.Audio;
 using ABPlayerSuite.Models;
 
 namespace ABPlayerSuite.Controls;
@@ -40,7 +41,7 @@ public partial class BookViewControl : UserControl
 
     private void PlayHover_Click(object sender, RoutedEventArgs e)
     {
-        // Reserved: start playback for this book tile.
+        TrackFilePlayback.Play(Book?.FilePath);
         e.Handled = true;
     }
 
