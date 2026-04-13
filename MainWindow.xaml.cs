@@ -49,6 +49,17 @@ namespace ABPlayerSuite
         private void StartScan_Click(object sender, RoutedEventArgs e)
         {
             const string path = @"D:\Media.Library\_Audiobooks\Frank Herbert\Dune - Audiobook Collection 2015";
+            var fullPath = Path.GetFullPath(path);
+            if (!Directory.Exists(fullPath))
+            {
+                MessageBox.Show(
+                    $"Folder not found:\n{fullPath}",
+                    "Start Scan",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
             try
             {
                 var scanner = new BookScan(path);

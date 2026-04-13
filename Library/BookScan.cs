@@ -6,7 +6,7 @@ using ATL;
 namespace ABPlayerSuite.Library;
 
 /// <summary>
-/// Scans one folder (non-recursive), reads tags via <see cref="T:ATL.Track"/> from <c>z440.ATL.Core</c> only — no writes.
+/// Scans a folder tree (all subfolders), reads tags via <see cref="T:ATL.Track"/> from <c>z440.ATL.Core</c> only — no writes.
 /// </summary>
 public sealed class BookScan
 {
@@ -30,29 +30,36 @@ public sealed class BookScan
         }
 
         var paths = Directory
-            .EnumerateFiles(FolderPath, "*.*", SearchOption.TopDirectoryOnly)
+            .EnumerateFiles(FolderPath, "*.*", SearchOption.AllDirectories)
             .Where(IsAudio)
             .OrderBy(p => p, StringComparer.OrdinalIgnoreCase);
 
         foreach (var file in paths)
         {
-            var track = new Track(file);
-
-            var durationSeconds = track.Duration;
-            TimeSpan? duration = durationSeconds > 0
-                ? TimeSpan.FromSeconds(durationSeconds)
-                : null;
-
-            book.Files.Add(new BookFile
+            try
             {
-                FilePath = file,
-                Title = track.Title,
-                Album = track.Album,
-                Artist = track.Artist,
-                TrackNumber = track.TrackNumber > 0 ? track.TrackNumber : null,
-                TrackTotal = track.TrackTotal > 0 ? track.TrackTotal : null,
-                Duration = duration,
-            });
+                var track = new Track(file);
+
+                var durationSeconds = track.Duration;
+                TimeSpan? duration = durationSeconds > 0
+                    ? TimeSpan.FromSeconds(durationSeconds)
+                    : null;
+
+                book.Files.Add(new BookFile
+                {
+                    FilePath = file,
+                    Title = track.Title,
+                    Album = track.Album,
+                    Artist = track.Artist,
+                    TrackNumber = track.TrackNumber > 0 ? track.TrackNumber : null,
+                    TrackTotal = track.TrackTotal > 0 ? track.TrackTotal : null,
+                    Duration = duration,
+                });
+            }
+            catch
+            {
+                // Skip files ATL cannot open; keep scan deterministic for the rest of the tree.
+            }
         }
 
         book.Album = book.Files
