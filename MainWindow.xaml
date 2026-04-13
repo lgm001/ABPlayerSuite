@@ -57,7 +57,7 @@
                           VerticalAlignment="Stretch"
                           DisplayMode="CompactInline"
                           IsPaneOpen="True"
-                          OpenPaneLength="280"
+                          OpenPaneLength="180"
                           OptionsItemTemplate="{StaticResource ABPlayerSuite.HamburgerMenuIconItemTemplate}"
                           Style="{StaticResource MahApps.Styles.HamburgerMenu}"
                           ItemTemplate="{StaticResource ABPlayerSuite.HamburgerMenuIconItemTemplate}">

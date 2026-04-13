@@ -9,14 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **`PlayerTransportBar`** user control: minimalist **icon-only** transport row (Font Awesome: previous, rewind, play, fast-forward, next, playlist, info) with **tooltips**, **mid-gray** strip (`Media.TransportBarBackground` / `Media.TransportSliderTrack` in `Styles.xaml`) so the bar reads separately from the MahApps hamburger chrome, **rounded** container, placeholder **Slider** on the lighter track band, and title / subtitle lines for chapter and book.
+### Changed
+
+### Fixed
+
+## [1.1.0] - 2026-04-13
+
+### Added
+
+- **`PlayerTransportBar`** user control: minimalist **icon-only** transport row (Font Awesome: previous, rewind, play, fast-forward, next, playlist, info) with **tooltips**, **MahApps-themed** strip (`Media.TransportBarBackground` / `Media.TransportSliderTrack` in `Styles.xaml`, bound to **`MahApps.Colors.Gray9`** and **`Accent4`** via `DynamicResource`), **rounded** container, **Slider** with elapsed / remaining labels, and title / subtitle for now playing.
 - Main shell **HamburgerMenu** content hosts the player bar **above** the footer caption.
 - Hamburger **options** strip: **Theme** toggles MahApps **Steel** base between dark and light using **ControlzEx** **`ThemeManager.Current.ChangeTheme(Application.Current, baseColor, "Steel")`** (same approach as [MahAppsMetroThemesSample](https://github.com/punker76/code-samples#mahappsmetro-themes)), and **Settings** placeholder entry at the bottom.
 - **FluentIcons.Wpf** `SymbolIcon` for options: **WeatherMoon** when the app is in dark mode and **WeatherSunny** in light mode; **Settings** uses the `Settings` symbol.
+- **`BookViewControl`** MahApps-aligned tile chrome: **`BookView.*`** brushes in `Styles.xaml` (card, border, cover placeholder, **Accent4** footer band, hover overlay), text and play pill tied to **`MahApps.Brushes`** / accent ramp.
+- **`MetroWindow.TitleTemplate`** using embedded **Not Just Groovy**; additional embedded font keys in **`App.xaml`** (**SGr Iosevka** variants); **`ABPlayerSuite.csproj`** embeds **`Assets/Fonts/*.ttf`** and **`*.ttc`**.
+- **`ABPlayerSuite.csproj`**: **`Version` / `AssemblyVersion` / `FileVersion`** **1.1.0** for the release.
 
 ### Changed
 
 - **Theme** was removed from the main hamburger item list and moved into **`OptionsItemsSource`** above **Settings** so both sit at the bottom of the pane.
+- **`HamburgerMenu`**: **`OpenPaneLength`** reduced from **280** to **180** so the open navigation pane is not wider than the labels need.
 
 ### Fixed
 
