@@ -1,26 +1,18 @@
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ABPlayerSuite.Models;
+using ATL;
 
 namespace ABPlayerSuite.Library;
 
 /// <summary>
-/// Scans a single folder for audio files, extracts per-file metadata (placeholder until AtomicPaisley MP4/M4B),
-/// and builds one <see cref="T:ABPlayerSuite.Models.Book"/> cluster (dominant album, aggregated duration, files attached).
+/// Scans one folder (non-recursive), reads tags via <see cref="T:ATL.Track"/> from <c>z440.ATL.Core</c> only — no writes.
 /// </summary>
 public sealed class BookScan
 {
-    private static readonly HashSet<string> AudioExtensions =
-    [
-        ".mp3", ".m4a", ".m4b", ".flac", ".ogg",
-    ];
-
     public string FolderPath { get; }
 
-    public List<BookFile> Files { get; } = new();
-
-    public Book? Result { get; private set; }
+    public Book Result { get; private set; } = new();
 
     public BookScan(string folderPath) =>
         FolderPath = string.IsNullOrWhiteSpace(folderPath)
@@ -29,52 +21,41 @@ public sealed class BookScan
 
     public void Scan()
     {
-        Files.Clear();
-        Result = null;
+        var book = new Book();
 
         if (!Directory.Exists(FolderPath))
         {
-            Result = new Book();
+            Result = book;
             return;
         }
 
-        var audioPaths = Directory
+        var paths = Directory
             .EnumerateFiles(FolderPath, "*.*", SearchOption.TopDirectoryOnly)
             .Where(IsAudio)
             .OrderBy(p => p, StringComparer.OrdinalIgnoreCase);
 
-        foreach (var path in audioPaths)
-            Files.Add(ExtractMetadata(path));
-
-        Result = BuildBook();
-    }
-
-    private static bool IsAudio(string path)
-    {
-        var ext = Path.GetExtension(path);
-        return !string.IsNullOrEmpty(ext) && AudioExtensions.Contains(ext.ToLowerInvariant());
-    }
-
-    /// <summary>Placeholder: replace with AtomicPaisley MP4 reader / format-specific tag extraction.</summary>
-    private static BookFile ExtractMetadata(string filePath) =>
-        new()
+        foreach (var file in paths)
         {
-            FilePath = filePath,
-            Title = "Unknown",
-            Album = "Unknown",
-            Author = "Unknown",
-            Narrator = null,
-        };
+            var track = new Track(file);
 
-    private Book BuildBook()
-    {
-        var book = new Book();
-        book.Files.AddRange(Files);
+            var durationSeconds = track.Duration;
+            TimeSpan? duration = durationSeconds > 0
+                ? TimeSpan.FromSeconds(durationSeconds)
+                : null;
 
-        if (Files.Count == 0)
-            return book;
+            book.Files.Add(new BookFile
+            {
+                FilePath = file,
+                Title = track.Title,
+                Album = track.Album,
+                Artist = track.Artist,
+                TrackNumber = track.TrackNumber > 0 ? track.TrackNumber : null,
+                TrackTotal = track.TrackTotal > 0 ? track.TrackTotal : null,
+                Duration = duration,
+            });
+        }
 
-        var dominantAlbum = Files
+        book.Album = book.Files
             .Where(f => !string.IsNullOrWhiteSpace(f.Album))
             .GroupBy(f => f.Album!, StringComparer.Ordinal)
             .OrderByDescending(g => g.Count())
@@ -82,27 +63,12 @@ public sealed class BookScan
             .Select(g => g.Key)
             .FirstOrDefault();
 
-        var primary = (!string.IsNullOrEmpty(dominantAlbum)
-                ? Files.FirstOrDefault(f => string.Equals(f.Album, dominantAlbum, StringComparison.Ordinal))
-                : null)
-            ?? Files[0];
+        Result = book;
+    }
 
-        book.Metadata.Title = !string.IsNullOrWhiteSpace(primary.Album)
-            ? primary.Album
-            : primary.Title;
-        book.Metadata.Author = primary.Author;
-        book.Metadata.Narrator = primary.Narrator;
-        book.Metadata.MediaType = Path.GetExtension(primary.FilePath ?? "").TrimStart('.').ToLowerInvariant();
-
-        var totalSeconds = Files.Sum(f => f.Duration?.TotalSeconds ?? 0d);
-        book.Metadata.Duration = totalSeconds > 0 ? TimeSpan.FromSeconds(totalSeconds) : null;
-
-        book.Metadata.CoverImage = Files
-            .Select(f => f.CoverImage)
-            .FirstOrDefault(b => b is { Length: > 0 });
-
-        book.Metadata.FilePath = primary.FilePath;
-
-        return book;
+    private static bool IsAudio(string path)
+    {
+        var ext = Path.GetExtension(path).ToLowerInvariant();
+        return ext is ".mp3" or ".m4a" or ".m4b" or ".flac" or ".ogg";
     }
 }

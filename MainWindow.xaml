@@ -105,11 +105,19 @@
                         <RowDefinition Height="*" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0"
+                    <DockPanel Grid.Row="0"
                                Margin="0,0,0,12"
-                               Foreground="{StaticResource Dashboard.TextPrimary}"
-                               Text="Audiobook library and player shell. Below: preview wrap grid of book tiles using mock metadata from a sample folder listing (durations are placeholders). Home / Library / Theme / Settings as before."
-                               TextWrapping="Wrap" />
+                               LastChildFill="True">
+                        <Button Width="120"
+                                Height="40"
+                                Margin="10"
+                                Click="StartScan_Click"
+                                Content="Start Scan"
+                                DockPanel.Dock="Right" />
+                        <TextBlock Foreground="{StaticResource Dashboard.TextPrimary}"
+                                   Text="Audiobook library and player shell. Below: preview wrap grid of book tiles using mock metadata from a sample folder listing (durations are placeholders). Use Start Scan to read the Dune collection folder with ATL. Home / Library / Theme / Settings as before."
+                                   TextWrapping="Wrap" />
+                    </DockPanel>
                     <Grid Grid.Row="1">
                         <Frame x:Name="ContentFrame"
                                NavigationUIVisibility="Hidden"

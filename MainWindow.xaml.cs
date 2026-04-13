@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows;
 using System.Windows.Threading;
+using ABPlayerSuite.Library;
 using ABPlayerSuite.Models;
 using ControlzEx.Theming;
 using FluentIcons.Common;
@@ -69,6 +70,19 @@ namespace ABPlayerSuite
                 FilePath = $@"D:\Audiobooks\Dune Extended\{fileName}",
                 CoverImage = null,
             };
+        }
+
+        private void StartScan_Click(object sender, RoutedEventArgs e)
+        {
+            const string path = @"D:\Media.Library\_Audiobooks\Frank Herbert\Dune - Audiobook Collection 2015";
+            var scanner = new BookScan(path);
+            scanner.Scan();
+            var book = scanner.Result;
+            MessageBox.Show(
+                $"Scanned {book.Files.Count} files\nAlbum: {book.Album ?? "(none)"}",
+                "Scan Complete",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e)
