@@ -7,6 +7,7 @@
                  xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
                  xmlns:ma="http://metro.mahapps.com/winfx/xaml/controls"
                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                 xmlns:player="clr-namespace:ABPlayerSuite.Player"
                  Title="AB Player Suite"
                  Width="960"
                  Height="560"
@@ -100,6 +101,7 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0"
                                Margin="0,0,0,12"
@@ -109,7 +111,9 @@
                     <Frame x:Name="ContentFrame"
                            Grid.Row="1"
                            NavigationUIVisibility="Hidden" />
-                    <TextBlock Grid.Row="2"
+                    <player:PlayerTransportBar Grid.Row="2"
+                                               Margin="0,8,0,0" />
+                    <TextBlock Grid.Row="3"
                                Margin="0,12,0,0"
                                HorizontalAlignment="Center"
                                FontSize="11"

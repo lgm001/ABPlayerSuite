@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`PlayerTransportBar`** user control: minimalist **icon-only** transport row (Font Awesome: previous, rewind, play, fast-forward, next, playlist, info) with **tooltips**, **mid-gray** strip (`Media.TransportBarBackground` / `Media.TransportSliderTrack` in `Styles.xaml`) so the bar reads separately from the MahApps hamburger chrome, **rounded** container, placeholder **Slider** on the lighter track band, and title / subtitle lines for chapter and book.
+- Main shell **HamburgerMenu** content hosts the player bar **above** the footer caption.
 - Hamburger **options** strip: **Theme** toggles MahApps **Steel** base between dark and light using **ControlzEx** **`ThemeManager.Current.ChangeTheme(Application.Current, baseColor, "Steel")`** (same approach as [MahAppsMetroThemesSample](https://github.com/punker76/code-samples#mahappsmetro-themes)), and **Settings** placeholder entry at the bottom.
 - **FluentIcons.Wpf** `SymbolIcon` for options: **WeatherMoon** when the app is in dark mode and **WeatherSunny** in light mode; **Settings** uses the `Settings` symbol.
 
