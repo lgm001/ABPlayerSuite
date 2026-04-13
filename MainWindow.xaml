@@ -8,6 +8,7 @@
                  xmlns:ma="http://metro.mahapps.com/winfx/xaml/controls"
                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                  xmlns:controls="clr-namespace:ABPlayerSuite.Controls"
+                 xmlns:flipper="clr-namespace:ABPlayerSuite.Flipper;assembly=ABPlayerSuite.Flipper"
                  xmlns:models="clr-namespace:ABPlayerSuite.Models"
                  xmlns:player="clr-namespace:ABPlayerSuite.Player"
                  Title="AB Player Suite"
@@ -252,18 +253,18 @@
                           Background="#40000000"
                           IsHitTestVisible="True"
                           Visibility="Collapsed">
-                        <controls:Flipper x:Name="ScanWaitFlipper"
-                                          Width="128"
-                                          Height="128"
-                                          HorizontalAlignment="Center"
-                                          VerticalAlignment="Center"
-                                          IsFlipping="False"
-                                          ToolTip="Scanning library…">
-                            <controls:Flipper.Source>
+                        <flipper:Flipper x:Name="ScanWaitFlipper"
+                                         Width="128"
+                                         Height="128"
+                                         HorizontalAlignment="Center"
+                                         VerticalAlignment="Center"
+                                         IsFlipping="False"
+                                         ToolTip="Scanning library…">
+                            <flipper:Flipper.Source>
                                 <BitmapImage CacheOption="OnLoad"
                                              UriSource="pack://application:,,,/ABPlayerSuite;component/Assets/Images/wizard.png" />
-                            </controls:Flipper.Source>
-                        </controls:Flipper>
+                            </flipper:Flipper.Source>
+                        </flipper:Flipper>
                     </Grid>
 
                     <!-- Footer caption (may restore later)

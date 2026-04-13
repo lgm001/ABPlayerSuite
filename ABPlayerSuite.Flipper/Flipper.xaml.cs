@@ -3,7 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
-namespace ABPlayerSuite.Controls;
+namespace ABPlayerSuite.Flipper;
 
 /// <summary>
 /// Circular, image-based “card flip” illusion via horizontal scale (1 → 0 → −1 → 0 → 1), GPU-friendly.
