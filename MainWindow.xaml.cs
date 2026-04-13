@@ -1,5 +1,7 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using System.Windows.Threading;
+using ABPlayerSuite.Models;
 using ControlzEx.Theming;
 using FluentIcons.Common;
 using FluentIcons.Wpf;
@@ -21,6 +23,16 @@ namespace ABPlayerSuite
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            WorkspaceSampleBook.Book = new BookMetadata
+            {
+                Title = "Make Room! Make Room!",
+                Author = "Harry Harrison",
+                Narrator = "Sample narrator",
+                MediaType = "m4b",
+                Duration = TimeSpan.FromHours(8) + TimeSpan.FromMinutes(34),
+                CoverImage = null,
+            };
+
             _themeToggleIcon = FindThemeToggleSymbol();
             var theme = ThemeManager.Current.DetectTheme(Application.Current);
             _isDarkTheme = theme?.BaseColorScheme != ThemeManager.BaseColorLight;
