@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.ObjectModel;
+using System.IO;
 using System.Windows;
 using System.Windows.Threading;
 using ABPlayerSuite.Models;
@@ -11,28 +13,66 @@ namespace ABPlayerSuite
 {
     public partial class MainWindow : MetroWindow
     {
+        private static readonly string[] LibraryPreviewFileNames =
+        [
+            "01. Dune.m4b",
+            "01. House Atreides.m4b",
+            "01. Paul of Dune.m4b",
+            "01. The Butlerian Jihad.m4b",
+            "02. Dune Messiah.m4b",
+            "02. House Harkonnen.m4b",
+            "02. The Machine Crusade.m4b",
+            "02. The Winds of Dune.m4b",
+            "03. Children of Dune.m4b",
+            "03. House Corrino.m4b",
+            "03. The Battle of Corrin.m4b",
+            "04. God Emperor of Dune.m4b",
+            "05. Heretics of Dune.m4b",
+            "06. Chapterhouse_ Dune.m4b",
+            "07. Hunters of Dune.m4b",
+            "08. Sandworms of Dune.m4b",
+            "Hunters of Dune.m4b",
+            "Mentats of Dune.jpg",
+            "Mentats of Dune Part 1.mp3",
+            "Mentats of Dune Part 2.mp3",
+            "Mentats of Dune Part 3.mp3",
+            "Sandworms of Dune.m4b",
+            "Sisterhood of Dune.m4b",
+        ];
+
         private SymbolIcon? _themeToggleIcon;
         private bool _isDarkTheme = true;
+
+        public ObservableCollection<BookMetadata> LibraryPreviewItems { get; } = new();
 
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = this;
+            foreach (var fileName in LibraryPreviewFileNames)
+                LibraryPreviewItems.Add(CreatePreviewBook(fileName));
+
             Loaded += OnLoaded;
             Menu.OptionsItemClick += Menu_OnOptionsItemClick;
         }
 
-        private void OnLoaded(object sender, RoutedEventArgs e)
+        private static BookMetadata CreatePreviewBook(string fileName)
         {
-            WorkspaceSampleBook.Book = new BookMetadata
+            var ext = (Path.GetExtension(fileName) ?? ".m4b").TrimStart('.').ToLowerInvariant();
+            var title = Path.GetFileNameWithoutExtension(fileName) ?? fileName;
+            var minutes = Math.Abs(title.GetHashCode(StringComparison.Ordinal) % 1140) + 60;
+            return new BookMetadata
             {
-                Title = "Make Room! Make Room!",
-                Author = "Harry Harrison",
-                Narrator = "Sample narrator",
-                MediaType = "m4b",
-                Duration = TimeSpan.FromHours(8) + TimeSpan.FromMinutes(34),
+                Title = title,
+                MediaType = ext,
+                Duration = TimeSpan.FromMinutes(minutes),
+                FilePath = $@"D:\Audiobooks\Dune Extended\{fileName}",
                 CoverImage = null,
             };
+        }
 
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
             _themeToggleIcon = FindThemeToggleSymbol();
             var theme = ThemeManager.Current.DetectTheme(Application.Current);
             _isDarkTheme = theme?.BaseColorScheme != ThemeManager.BaseColorLight;

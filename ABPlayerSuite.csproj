@@ -17,7 +17,7 @@
 
   <ItemGroup>
     <Resource Include="Assets\Fonts\JetBrainsMono-Regular.ttf" />
-    <Resource Include="Assets\Images\books.png" />
+    <Resource Include="Assets\Images\book.png" />
   </ItemGroup>
 
 </Project>

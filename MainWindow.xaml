@@ -8,6 +8,7 @@
                  xmlns:ma="http://metro.mahapps.com/winfx/xaml/controls"
                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                  xmlns:controls="clr-namespace:ABPlayerSuite.Controls"
+                 xmlns:models="clr-namespace:ABPlayerSuite.Models"
                  xmlns:player="clr-namespace:ABPlayerSuite.Player"
                  Title="AB Player Suite"
                  Width="960"
@@ -107,16 +108,33 @@
                     <TextBlock Grid.Row="0"
                                Margin="0,0,0,12"
                                Foreground="{StaticResource Dashboard.TextPrimary}"
-                               Text="Audiobook library and player shell. Use Home and Library in the pane above; Theme (light/dark) and Settings sit in the options strip at the bottom."
+                               Text="Audiobook library and player shell. Below: preview wrap grid of book tiles using mock metadata from a sample folder listing (durations are placeholders). Home / Library / Theme / Settings as before."
                                TextWrapping="Wrap" />
                     <Grid Grid.Row="1">
                         <Frame x:Name="ContentFrame"
-                               NavigationUIVisibility="Hidden" />
-                        <controls:BookViewControl x:Name="WorkspaceSampleBook"
-                                                  Margin="0,20,24,0"
-                                                  HorizontalAlignment="Right"
-                                                  VerticalAlignment="Top"
-                                                  Panel.ZIndex="1" />
+                               NavigationUIVisibility="Hidden"
+                               Visibility="Collapsed" />
+                        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      Padding="0,0,8,0"
+                                      SnapsToDevicePixels="True"
+                                      UseLayoutRounding="True">
+                            <ItemsControl ItemsSource="{Binding LibraryPreviewItems}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal" SnapsToDevicePixels="True" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type models:BookMetadata}">
+                                        <controls:BookViewControl Width="196"
+                                                                  Margin="8"
+                                                                  VerticalAlignment="Top"
+                                                                  Book="{Binding}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
                     </Grid>
                     <player:PlayerTransportBar Grid.Row="2"
                                                Margin="12,8,0,0" />

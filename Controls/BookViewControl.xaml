@@ -12,7 +12,6 @@
              MaxWidth="220"
              HorizontalAlignment="Left">
     <UserControl.Resources>
-        <converters:ByteArrayToImageSourceConverter x:Key="BookView.CoverBytesToImage" />
         <converters:NullableTimeSpanToStringConverter x:Key="BookView.DurationFormat" />
         <converters:StringNullOrEmptyToVisibilityConverter x:Key="BookView.StringToVisibility" />
     </UserControl.Resources>
@@ -31,17 +30,17 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <!-- Cover: clip top corners; image from in-memory bytes only (see converter). -->
+            <!-- Cover: Source set in code (ApplyCoverSource) for null/empty bytes vs placeholder. -->
             <Border Grid.Row="0"
                     Background="#EDF2F7"
                     ClipToBounds="True"
                     CornerRadius="8,8,0,0">
                 <Grid>
-                    <Image HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
+                    <Image x:Name="CoverArtImage"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Stretch"
                            RenderOptions.BitmapScalingMode="HighQuality"
-                           Stretch="UniformToFill"
-                           Source="{Binding CoverImage, Converter={StaticResource BookView.CoverBytesToImage}}" />
+                           Stretch="UniformToFill" />
                     <fa:IconImage Width="22"
                                   Height="22"
                                   Margin="8,8,0,0"
