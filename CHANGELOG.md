@@ -20,7 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Theme toggle:** MahApps raises **`ItemInvoked`** for pane items (including options), not **`OptionsItemClick`** in this configuration, so the handler uses **`Menu.ItemInvoked`** with **`IsItemOptions`**.
 - **Theme swap:** **`ThemeManager.ChangeTheme`** without the normal merged MahApps theme produced a blank/black UI. The app again merges **`Dark.Steel.xaml`** in `App.xaml`, and runtime toggling **replaces that merged `ResourceDictionary`** between **`Dark.Steel`** and **`Light.Steel`** pack URIs via **`MahAppsSteelTheme.Apply`**.
-- **Theme toggle (second click):** After the first swap, merged theme dictionaries often have **`Source == null`**, so lookup-by-URI failed and the theme slot was wrong. **`MahAppsSteelTheme`** now always replaces the **fixed merge index** (theme is third in `App.xaml`) and caches **dark/light** for **`IsDarkThemeActive()`**.
+- **Theme toggle (second click):** After the first swap, merged theme dictionaries often have **`Source == null`**, so lookup-by-URI failed and the theme slot was wrong. **`MahAppsSteelTheme`** now tracks the **active `ResourceDictionary` instance** and replaces it by **remove + insert** at its last index.
+- **Theme install:** **`Dark.Steel`** is no longer merged from **`App.xaml`**. **`App.OnStartup`** (before **`base.OnStartup`**) calls **`MahAppsSteelTheme.EnsureInitialDark`**, which **inserts** the dark Steel dictionary once; **`Apply`** then swaps that slot for dark or light Steel pack URIs.
 
 ## [0.1.0] - 2026-04-13
 

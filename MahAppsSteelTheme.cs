@@ -4,15 +4,15 @@ using System.Windows;
 namespace ABPlayerSuite
 {
     /// <summary>
-    /// Swaps the MahApps Steel theme pack URI in <see cref="Application.Resources"/> merged dictionaries.
-    /// After the first load, WPF often clears <see cref="ResourceDictionary.Source"/> on merged dicts, so we
-    /// always replace the fixed slot defined in <c>App.xaml</c> (index 2: Controls, Fonts, theme, …) and track
-    /// the last applied variant in-process.
+    /// Owns the MahApps Steel theme <see cref="ResourceDictionary"/>: it is inserted once (dark) when the
+    /// application starts, then <see cref="Apply"/> replaces that slot by removing the known instance and
+    /// inserting a new dictionary for the requested pack URI (WPF often clears <c>Source</c> after merge, so
+    /// we keep a reference to the active dictionary instead of scanning by URI).
     /// </summary>
     internal static class MahAppsSteelTheme
     {
-        /// <summary>0=Controls, 1=Fonts, 2=Steel theme — must stay in sync with <c>App.xaml</c> merge order.</summary>
-        private const int ThemeMergedDictionaryIndex = 2;
+        /// <summary>Insert position: after Controls (0) and Fonts (1), before app overrides — matches <c>App.xaml</c>.</summary>
+        private const int ThemeInsertIndex = 2;
 
         internal const string DarkSteelPackUri =
             "pack://application:,,,/MahApps.Metro;component/Styles/Themes/Dark.Steel.xaml";
@@ -20,7 +20,22 @@ namespace ABPlayerSuite
         internal const string LightSteelPackUri =
             "pack://application:,,,/MahApps.Metro;component/Styles/Themes/Light.Steel.xaml";
 
+        private static ResourceDictionary? _activeSteelTheme;
         private static bool? _sessionIsDark;
+
+        /// <summary>Merge dark Steel once at startup (before main window). Idempotent.</summary>
+        internal static void EnsureInitialDark(Application app)
+        {
+            if (_activeSteelTheme is not null)
+            {
+                return;
+            }
+
+            var merged = app.Resources.MergedDictionaries;
+            _activeSteelTheme = new ResourceDictionary { Source = new Uri(DarkSteelPackUri, UriKind.Absolute) };
+            merged.Insert(ThemeInsertIndex, _activeSteelTheme);
+            _sessionIsDark = true;
+        }
 
         internal static bool IsDarkThemeActive()
         {
@@ -29,10 +44,9 @@ namespace ABPlayerSuite
                 return cached;
             }
 
-            var merged = Application.Current.Resources.MergedDictionaries;
-            if (ThemeMergedDictionaryIndex < merged.Count)
+            if (_activeSteelTheme?.Source is { } u)
             {
-                var s = merged[ThemeMergedDictionaryIndex].Source?.ToString() ?? string.Empty;
+                var s = u.ToString();
                 if (s.Length > 0)
                 {
                     return s.Contains("Dark.Steel", StringComparison.OrdinalIgnoreCase);
@@ -44,19 +58,33 @@ namespace ABPlayerSuite
 
         internal static void Apply(bool dark)
         {
-            _sessionIsDark = dark;
-
-            var merged = Application.Current.Resources.MergedDictionaries;
-            if (merged.Count <= ThemeMergedDictionaryIndex)
+            var app = Application.Current;
+            if (_activeSteelTheme is null)
             {
-                return;
+                EnsureInitialDark(app);
             }
 
-            var uri = new Uri(dark ? DarkSteelPackUri : LightSteelPackUri, UriKind.Absolute);
-            var replacement = new ResourceDictionary { Source = uri };
+            var merged = app.Resources.MergedDictionaries;
+            var idx = merged.IndexOf(_activeSteelTheme!);
+            if (idx < 0)
+            {
+                _activeSteelTheme = new ResourceDictionary
+                {
+                    Source = new Uri(dark ? DarkSteelPackUri : LightSteelPackUri, UriKind.Absolute),
+                };
+                merged.Insert(Math.Min(ThemeInsertIndex, merged.Count), _activeSteelTheme);
+            }
+            else
+            {
+                merged.RemoveAt(idx);
+                _activeSteelTheme = new ResourceDictionary
+                {
+                    Source = new Uri(dark ? DarkSteelPackUri : LightSteelPackUri, UriKind.Absolute),
+                };
+                merged.Insert(idx, _activeSteelTheme);
+            }
 
-            merged.RemoveAt(ThemeMergedDictionaryIndex);
-            merged.Insert(ThemeMergedDictionaryIndex, replacement);
+            _sessionIsDark = dark;
         }
     }
 }
