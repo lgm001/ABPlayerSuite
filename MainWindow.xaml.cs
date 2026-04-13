@@ -47,15 +47,68 @@ namespace ABPlayerSuite
             };
         }
 
+        private void BrowseLibraryFolder_Click(object sender, RoutedEventArgs e)
+        {
+            using var dlg = new System.Windows.Forms.FolderBrowserDialog
+            {
+                Description = "Select the audiobook library folder to scan.",
+                UseDescriptionForTitle = true,
+            };
+
+            var current = LibraryPathTextBox.Text?.Trim();
+            if (!string.IsNullOrEmpty(current))
+            {
+                try
+                {
+                    var probe = Path.GetFullPath(current);
+                    dlg.SelectedPath = Directory.Exists(probe) ? probe : Path.GetDirectoryName(probe) ?? current;
+                }
+                catch
+                {
+                    dlg.SelectedPath = current;
+                }
+            }
+
+            if (dlg.ShowDialog() != System.Windows.Forms.DialogResult.OK)
+                return;
+
+            if (!string.IsNullOrWhiteSpace(dlg.SelectedPath))
+                LibraryPathTextBox.Text = dlg.SelectedPath;
+        }
+
         private void StartScan_Click(object sender, RoutedEventArgs e)
         {
-            const string path = @"D:\Media.Library\_Audiobooks\Frank Herbert\Dune - Audiobook Collection 2015";
-            var fullPath = Path.GetFullPath(path);
+            var raw = LibraryPathTextBox.Text?.Trim() ?? string.Empty;
+            if (string.IsNullOrEmpty(raw))
+            {
+                System.Windows.MessageBox.Show(
+                    "Select a folder first (Browse …), or type a path in the box.",
+                    "Scan library",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            string fullPath;
+            try
+            {
+                fullPath = Path.GetFullPath(raw);
+            }
+            catch (Exception ex)
+            {
+                System.Windows.MessageBox.Show(
+                    $"Invalid path:\n{ex.Message}",
+                    "Scan library",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
             if (!Directory.Exists(fullPath))
             {
-                MessageBox.Show(
+                System.Windows.MessageBox.Show(
                     $"Folder not found:\n{fullPath}",
-                    "Start Scan",
+                    "Scan library",
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
                 return;
@@ -63,7 +116,7 @@ namespace ABPlayerSuite
 
             try
             {
-                var scanner = new BookScan(path);
+                var scanner = new BookScan(fullPath);
                 scanner.Scan();
                 var book = scanner.Result;
                 LibraryPreviewItems.Clear();
@@ -72,7 +125,7 @@ namespace ABPlayerSuite
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
+                System.Windows.MessageBox.Show(
                     ex.Message,
                     "Scan failed",
                     MessageBoxButton.OK,

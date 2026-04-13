@@ -125,19 +125,64 @@
                         <RowDefinition Height="*" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <DockPanel Grid.Row="0"
-                               Margin="0,0,0,12"
-                               LastChildFill="True">
-                        <Button Width="120"
-                                Height="40"
-                                Margin="10"
+                    <Grid Grid.Row="0"
+                          Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Placeholder chrome (wireframe: media stack icon). -->
+                        <fa:IconImage Grid.Column="0"
+                                      Width="22"
+                                      Height="22"
+                                      Margin="0,0,10,0"
+                                      VerticalAlignment="Center"
+                                      Foreground="{DynamicResource MahApps.Brushes.Gray4}"
+                                      Icon="PhotoFilm" />
+
+                        <TextBox x:Name="LibraryPathTextBox"
+                                 Grid.Column="1"
+                                 MinHeight="36"
+                                 VerticalContentAlignment="Center"
+                                 ma:TextBoxHelper.ClearTextButton="True"
+                                 ma:TextBoxHelper.Watermark="Select a folder, then press Scan…"
+                                 SpellCheck.IsEnabled="False" />
+
+                        <Button Grid.Column="2"
+                                Width="40"
+                                Height="36"
+                                Margin="8,0,0,0"
+                                Padding="0"
+                                VerticalAlignment="Center"
+                                Click="BrowseLibraryFolder_Click"
+                                Cursor="Hand"
+                                Style="{StaticResource MahApps.Styles.Button.Square.Accent}"
+                                ToolTip="Browse for folder…">
+                            <fa:IconImage Width="18"
+                                          Height="18"
+                                          Foreground="{DynamicResource MahApps.Brushes.IdealForeground}"
+                                          Icon="FolderOpen" />
+                        </Button>
+
+                        <Button Grid.Column="3"
+                                Width="40"
+                                Height="36"
+                                Margin="8,0,0,0"
+                                Padding="0"
+                                VerticalAlignment="Center"
                                 Click="StartScan_Click"
-                                Content="Start Scan"
-                                DockPanel.Dock="Right" />
-                        <TextBlock Foreground="{StaticResource Dashboard.TextPrimary}"
-                                   Text="Audiobook library shell. Start Scan reads the Dune collection folder with ATL and fills the tile grid below (one tile per audio file). Home / Library / Theme / Settings as before."
-                                   TextWrapping="Wrap" />
-                    </DockPanel>
+                                Cursor="Hand"
+                                Style="{StaticResource MahApps.Styles.Button.Square}"
+                                ToolTip="Scan folder for audio files">
+                            <fa:IconImage Width="18"
+                                          Height="18"
+                                          Foreground="{DynamicResource MahApps.Brushes.Text}"
+                                          Icon="MagnifyingGlass" />
+                        </Button>
+                    </Grid>
                     <Grid Grid.Row="1">
                         <Frame x:Name="ContentFrame"
                                NavigationUIVisibility="Hidden"
