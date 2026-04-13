@@ -37,4 +37,11 @@
     <SolidColorBrush x:Key="Media.TransportBarBackground" Color="{DynamicResource MahApps.Colors.Gray9}" />
     <SolidColorBrush x:Key="Media.TransportSliderTrack" Color="{DynamicResource MahApps.Colors.Accent4}" />
 
+    <!-- Book tiles: same MahApps dark + accent contract as media strip. -->
+    <SolidColorBrush x:Key="BookView.CardBackground" Color="{DynamicResource MahApps.Colors.Gray10}" />
+    <SolidColorBrush x:Key="BookView.CardBorder" Color="{DynamicResource MahApps.Colors.Gray7}" />
+    <SolidColorBrush x:Key="BookView.CoverPlaceholderBackground" Color="{DynamicResource MahApps.Colors.Gray8}" />
+    <SolidColorBrush x:Key="BookView.FooterBackground" Color="{DynamicResource MahApps.Colors.Accent4}" />
+    <SolidColorBrush x:Key="BookView.HoverOverlay" Color="{DynamicResource MahApps.Colors.Gray10}" />
+
 </ResourceDictionary>

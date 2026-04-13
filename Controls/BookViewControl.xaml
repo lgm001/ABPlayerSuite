@@ -16,7 +16,7 @@
         <converters:StringNullOrEmptyToVisibilityConverter x:Key="BookView.StringToVisibility" />
 
         <Style x:Key="BookView.PlayHoverButton" TargetType="Button">
-            <Setter Property="Background" Value="#99FFFFFF" />
+            <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent3}" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -32,10 +32,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Chrome" Property="Background" Value="#CCFFFFFF" />
+                                <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource MahApps.Brushes.Accent}" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Chrome" Property="Background" Value="#AAE2E8F0" />
+                                <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource MahApps.Brushes.Accent2}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -47,8 +47,8 @@
     <Border x:Name="CardRoot"
             Padding="0"
             HorizontalAlignment="Stretch"
-            Background="White"
-            BorderBrush="#718096"
+            Background="{DynamicResource BookView.CardBackground}"
+            BorderBrush="{DynamicResource BookView.CardBorder}"
             BorderThickness="1"
             CornerRadius="8,8,0,0"
             MouseEnter="CardRoot_MouseEnter"
@@ -64,7 +64,7 @@
 
                 <!-- Cover: Source set in code (ApplyCoverSource) for null/empty bytes vs placeholder. -->
                 <Border Grid.Row="0"
-                        Background="#EDF2F7"
+                        Background="{DynamicResource BookView.CoverPlaceholderBackground}"
                         ClipToBounds="True"
                         CornerRadius="8,8,0,0">
                     <Grid>
@@ -78,7 +78,7 @@
                                       Margin="8,8,0,0"
                                       HorizontalAlignment="Left"
                                       VerticalAlignment="Top"
-                                      Foreground="#2D3748"
+                                      Foreground="{DynamicResource MahApps.Brushes.Gray2}"
                                       Icon="CircleUser"
                                       Opacity="0.92"
                                       Visibility="{Binding Narrator, Converter={StaticResource BookView.StringToVisibility}}" />
@@ -89,13 +89,13 @@
                             Margin="12,14,12,14">
                     <TextBlock FontSize="15"
                                FontWeight="SemiBold"
-                               Foreground="#1A365D"
+                               Foreground="{DynamicResource MahApps.Brushes.Text}"
                                Text="{Binding Title}"
                                TextAlignment="Center"
                                TextWrapping="Wrap" />
                     <TextBlock Margin="0,6,0,0"
                                FontSize="13"
-                               Foreground="#1A365D"
+                               Foreground="{DynamicResource MahApps.Brushes.Text}"
                                Text="{Binding Author}"
                                TextAlignment="Center"
                                TextWrapping="Wrap"
@@ -103,20 +103,20 @@
                 </StackPanel>
 
                 <Border Grid.Row="2"
-                        Background="#E2E8F0"
+                        Background="{DynamicResource BookView.FooterBackground}"
                         CornerRadius="0,0,0,0"
                         Padding="10,10,10,10">
                     <StackPanel HorizontalAlignment="Center"
                                 Orientation="Horizontal">
                         <TextBlock FontSize="12"
-                                   Foreground="#4A5568"
+                                   Foreground="{DynamicResource MahApps.Brushes.Text}"
                                    Text="{Binding MediaType}" />
                         <TextBlock Margin="6,0,6,0"
                                    FontSize="12"
-                                   Foreground="#718096"
+                                   Foreground="{DynamicResource MahApps.Brushes.Gray4}"
                                    Text="·" />
                         <TextBlock FontSize="12"
-                                   Foreground="#4A5568"
+                                   Foreground="{DynamicResource MahApps.Brushes.Text}"
                                    Text="{Binding Duration, Converter={StaticResource BookView.DurationFormat}}" />
                     </StackPanel>
                 </Border>
@@ -127,10 +127,11 @@
                   IsHitTestVisible="True"
                   Visibility="Collapsed">
 
-                <Border Background="#66000000"
+                <Border Background="{DynamicResource BookView.HoverOverlay}"
                         CornerRadius="8,8,0,0"
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Stretch"
+                        Opacity="0.55"
                         SnapsToDevicePixels="True" />
 
                 <Button Width="56"
@@ -141,7 +142,7 @@
                         Style="{StaticResource BookView.PlayHoverButton}">
                     <fa:IconImage Width="26"
                                   Height="26"
-                                  Foreground="#1A365D"
+                                  Foreground="{DynamicResource MahApps.Brushes.IdealForeground}"
                                   Icon="Play" />
                 </Button>
             </Grid>
