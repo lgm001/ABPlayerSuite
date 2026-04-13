@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.Windows.Threading;
 using ControlzEx.Theming;
 using FluentIcons.Common;
 using FluentIcons.Wpf;
@@ -15,7 +16,7 @@ namespace ABPlayerSuite
         {
             InitializeComponent();
             Loaded += OnLoaded;
-            Menu.ItemInvoked += Menu_OnItemInvoked;
+            Menu.OptionsItemClick += Menu_OnOptionsItemClick;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e)
@@ -44,9 +45,9 @@ namespace ABPlayerSuite
             return null;
         }
 
-        private void Menu_OnItemInvoked(object sender, HamburgerMenuItemInvokedEventArgs e)
+        private void Menu_OnOptionsItemClick(object sender, ItemClickEventArgs e)
         {
-            if (!e.IsItemOptions || e.InvokedItem is not HamburgerMenuIconItem item)
+            if (e.ClickedItem is not HamburgerMenuIconItem item)
             {
                 return;
             }
@@ -75,6 +76,13 @@ namespace ABPlayerSuite
             }
 
             SyncThemeToggleIcon();
+
+            // Clear options selection so the same row (e.g. Theme) stays clickable every time. HamburgerMenu's
+            // ItemInvoked path only fires when selection changes; OptionsItemClick is used here, but clearing
+            // avoids the pane staying stuck on one highlighted options item.
+            Dispatcher.BeginInvoke(
+                () => Menu.SelectedOptionsItem = null,
+                DispatcherPriority.Background);
         }
 
         private void SyncThemeToggleIcon()

@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **Theme toggle:** MahApps raises **`ItemInvoked`** for pane items (including options), not **`OptionsItemClick`** in this configuration, so the handler uses **`Menu.ItemInvoked`** with **`IsItemOptions`**.
+- **Theme toggle (repeat click):** With **`ItemInvoked`**, choosing **Theme** left **`SelectedOptionsItem`** on that row, so invoking the same option again did not run — light → dark appeared “stuck”. The handler now uses **`OptionsItemClick`** and **`Dispatcher.BeginInvoke`** clears **`Menu.SelectedOptionsItem`** after a theme change so every click runs.
 - **Theme swap:** Removed custom **`ThemeManagerEx`** merged-dictionary index assignment. **`App.xaml`** uses normal MahApps merges only (no **`x:Key`** / **`x:Name`** on merged theme dictionaries — those are invalid or misleading there). Runtime theme uses **`ThemeManager.Current.ChangeTheme`** from **ControlzEx** (MahApps [themes sample](https://github.com/punker76/code-samples#mahappsmetro-themes)); **`App.OnStartup`** calls **`ChangeTheme(this, BaseColorDark, "Steel")`** after **`base.OnStartup`** to align with the manager.
 
 ## [0.1.0] - 2026-04-13
