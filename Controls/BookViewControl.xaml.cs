@@ -31,6 +31,12 @@ public partial class BookViewControl : UserControl
         Loaded += (_, _) => ApplyCoverSource();
     }
 
+    private void PlayHover_Click(object sender, RoutedEventArgs e)
+    {
+        // Reserved: start playback for this book tile.
+        e.Handled = true;
+    }
+
     private static void OnBookChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) =>
         ((BookViewControl)d).ApplyCoverSource();
 

@@ -14,6 +14,34 @@
     <UserControl.Resources>
         <converters:NullableTimeSpanToStringConverter x:Key="BookView.DurationFormat" />
         <converters:StringNullOrEmptyToVisibilityConverter x:Key="BookView.StringToVisibility" />
+
+        <Style x:Key="BookView.PlayHoverButton" TargetType="Button">
+            <Setter Property="Background" Value="#99FFFFFF" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="28"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="#CCFFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="#AAE2E8F0" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </UserControl.Resources>
 
     <Border Padding="0"
@@ -23,71 +51,107 @@
             BorderThickness="1"
             CornerRadius="8,8,0,0"
             SnapsToDevicePixels="True">
-        <Grid DataContext="{Binding Book, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="170" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
+        <Grid>
+            <Grid DataContext="{Binding Book, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="170" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
 
-            <!-- Cover: Source set in code (ApplyCoverSource) for null/empty bytes vs placeholder. -->
-            <Border Grid.Row="0"
-                    Background="#EDF2F7"
-                    ClipToBounds="True"
-                    CornerRadius="8,8,0,0">
-                <Grid>
-                    <Image x:Name="CoverArtImage"
-                           HorizontalAlignment="Stretch"
-                           VerticalAlignment="Stretch"
-                           RenderOptions.BitmapScalingMode="HighQuality"
-                           Stretch="UniformToFill" />
-                    <fa:IconImage Width="22"
-                                  Height="22"
-                                  Margin="8,8,0,0"
-                                  HorizontalAlignment="Left"
-                                  VerticalAlignment="Top"
-                                  Foreground="#2D3748"
-                                  Icon="CircleUser"
-                                  Opacity="0.92"
-                                  Visibility="{Binding Narrator, Converter={StaticResource BookView.StringToVisibility}}" />
-                </Grid>
-            </Border>
+                <!-- Cover: Source set in code (ApplyCoverSource) for null/empty bytes vs placeholder. -->
+                <Border Grid.Row="0"
+                        Background="#EDF2F7"
+                        ClipToBounds="True"
+                        CornerRadius="8,8,0,0">
+                    <Grid>
+                        <Image x:Name="CoverArtImage"
+                               HorizontalAlignment="Stretch"
+                               VerticalAlignment="Stretch"
+                               RenderOptions.BitmapScalingMode="HighQuality"
+                               Stretch="UniformToFill" />
+                        <fa:IconImage Width="22"
+                                      Height="22"
+                                      Margin="8,8,0,0"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Top"
+                                      Foreground="#2D3748"
+                                      Icon="CircleUser"
+                                      Opacity="0.92"
+                                      Visibility="{Binding Narrator, Converter={StaticResource BookView.StringToVisibility}}" />
+                    </Grid>
+                </Border>
 
-            <StackPanel Grid.Row="1"
-                        Margin="12,14,12,14">
-                <TextBlock FontSize="15"
-                           FontWeight="SemiBold"
-                           Foreground="#1A365D"
-                           Text="{Binding Title}"
-                           TextAlignment="Center"
-                           TextWrapping="Wrap" />
-                <TextBlock Margin="0,6,0,0"
-                           FontSize="13"
-                           Foreground="#1A365D"
-                           Text="{Binding Author}"
-                           TextAlignment="Center"
-                           TextWrapping="Wrap"
-                           Visibility="{Binding Author, Converter={StaticResource BookView.StringToVisibility}}" />
-            </StackPanel>
-
-            <Border Grid.Row="2"
-                    Background="#E2E8F0"
-                    CornerRadius="0,0,0,0"
-                    Padding="10,10,10,10">
-                <StackPanel HorizontalAlignment="Center"
-                            Orientation="Horizontal">
-                    <TextBlock FontSize="12"
-                               Foreground="#4A5568"
-                               Text="{Binding MediaType}" />
-                    <TextBlock Margin="6,0,6,0"
-                               FontSize="12"
-                               Foreground="#718096"
-                               Text="·" />
-                    <TextBlock FontSize="12"
-                               Foreground="#4A5568"
-                               Text="{Binding Duration, Converter={StaticResource BookView.DurationFormat}}" />
+                <StackPanel Grid.Row="1"
+                            Margin="12,14,12,14">
+                    <TextBlock FontSize="15"
+                               FontWeight="SemiBold"
+                               Foreground="#1A365D"
+                               Text="{Binding Title}"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap" />
+                    <TextBlock Margin="0,6,0,0"
+                               FontSize="13"
+                               Foreground="#1A365D"
+                               Text="{Binding Author}"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Visibility="{Binding Author, Converter={StaticResource BookView.StringToVisibility}}" />
                 </StackPanel>
-            </Border>
+
+                <Border Grid.Row="2"
+                        Background="#E2E8F0"
+                        CornerRadius="0,0,0,0"
+                        Padding="10,10,10,10">
+                    <StackPanel HorizontalAlignment="Center"
+                                Orientation="Horizontal">
+                        <TextBlock FontSize="12"
+                                   Foreground="#4A5568"
+                                   Text="{Binding MediaType}" />
+                        <TextBlock Margin="6,0,6,0"
+                                   FontSize="12"
+                                   Foreground="#718096"
+                                   Text="·" />
+                        <TextBlock FontSize="12"
+                                   Foreground="#4A5568"
+                                   Text="{Binding Duration, Converter={StaticResource BookView.DurationFormat}}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid Panel.ZIndex="2"
+                  IsHitTestVisible="True"
+                  Visibility="Collapsed">
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                         Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+
+                <Border Background="#66000000"
+                        CornerRadius="8,8,0,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        SnapsToDevicePixels="True" />
+
+                <Button Width="56"
+                        Height="56"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Click="PlayHover_Click"
+                        Style="{StaticResource BookView.PlayHoverButton}">
+                    <fa:IconImage Width="26"
+                                  Height="26"
+                                  Foreground="#1A365D"
+                                  Icon="Play" />
+                </Button>
+            </Grid>
         </Grid>
     </Border>
 </UserControl>
