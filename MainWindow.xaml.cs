@@ -373,6 +373,9 @@ namespace ABPlayerSuite
             BtnStartScan.IsEnabled = false;
             try
             {
+                ScanWaitOverlay.Visibility = Visibility.Visible;
+                ScanWaitFlipper.IsFlipping = true;
+
                 Book book;
                 try
                 {
@@ -399,6 +402,8 @@ namespace ABPlayerSuite
             }
             finally
             {
+                ScanWaitFlipper.IsFlipping = false;
+                ScanWaitOverlay.Visibility = Visibility.Collapsed;
                 BtnStartScan.IsEnabled = true;
                 Interlocked.Exchange(ref _libraryScanBusy, 0);
             }

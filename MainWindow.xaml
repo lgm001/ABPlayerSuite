@@ -245,6 +245,27 @@
                     </Grid>
                     <player:PlayerTransportBar Grid.Row="2"
                                                Margin="12,8,0,0" />
+
+                    <Grid x:Name="ScanWaitOverlay"
+                          Grid.RowSpan="3"
+                          Panel.ZIndex="100"
+                          Background="#40000000"
+                          IsHitTestVisible="True"
+                          Visibility="Collapsed">
+                        <controls:Flipper x:Name="ScanWaitFlipper"
+                                          Width="128"
+                                          Height="128"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          IsFlipping="False"
+                                          ToolTip="Scanning library…">
+                            <controls:Flipper.Source>
+                                <BitmapImage CacheOption="OnLoad"
+                                             UriSource="pack://application:,,,/ABPlayerSuite;component/Assets/Images/wizard.png" />
+                            </controls:Flipper.Source>
+                        </controls:Flipper>
+                    </Grid>
+
                     <!-- Footer caption (may restore later)
                     <TextBlock Grid.Row="3"
                                Margin="0,12,0,0"
