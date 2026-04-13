@@ -5,7 +5,6 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using ABPlayerSuite.Audio;
 using ABPlayerSuite.Models;
 
 namespace ABPlayerSuite.Controls;
@@ -41,7 +40,8 @@ public partial class BookViewControl : UserControl
 
     private void PlayHover_Click(object sender, RoutedEventArgs e)
     {
-        TrackFilePlayback.Play(Book?.FilePath);
+        if (Application.Current is App app)
+            app.MediaPlayback.LoadAndPlay(Book?.FilePath, Book?.Title, Book?.Album ?? Book?.Subtitle);
         e.Handled = true;
     }
 

@@ -6,7 +6,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
              d:DesignHeight="140"
-             d:DesignWidth="640">
+             d:DesignWidth="640"
+             Loaded="PlayerTransportBar_OnLoaded">
     <UserControl.Resources>
         <Style x:Key="Media.IconOnlyButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent" />
@@ -65,9 +66,10 @@
                 <Button x:Name="BtnPlay"
                         Margin="8,0,0,0"
                         Style="{StaticResource Media.IconOnlyButton}"
-                        Click="PlaceholderTransport_Click"
-                        ToolTip="Play">
-                    <fa:IconImage Width="20"
+                        Click="TransportPlayPause_Click"
+                        ToolTip="Play / Pause">
+                    <fa:IconImage x:Name="BtnPlayIcon"
+                                  Width="20"
                                   Height="20"
                                   Foreground="{DynamicResource MahApps.Brushes.Text}"
                                   Icon="Play" />
@@ -127,7 +129,10 @@
                         Maximum="1"
                         Minimum="0"
                         SmallChange="0.02"
-                        Value="0.25" />
+                        Value="0"
+                        PreviewMouseLeftButtonDown="PositionSlider_OnPreviewMouseLeftButtonDown"
+                        PreviewMouseLeftButtonUp="PositionSlider_OnPreviewMouseLeftButtonUp"
+                        LostMouseCapture="PositionSlider_OnLostMouseCapture" />
             </Border>
 
             <StackPanel Margin="0,12,0,0">
@@ -135,12 +140,12 @@
                            FontSize="16"
                            FontWeight="SemiBold"
                            Foreground="{StaticResource Dashboard.TextPrimary}"
-                           Text="No chapter loaded" />
+                           Text="{Binding NowPlayingTitle}" />
                 <TextBlock x:Name="SubtitleText"
                            Margin="0,2,0,0"
                            FontSize="13"
                            Foreground="{StaticResource Dashboard.TextSecondary}"
-                           Text="Select a book from the library" />
+                           Text="{Binding NowPlayingSubtitle}" />
             </StackPanel>
         </StackPanel>
     </Border>
