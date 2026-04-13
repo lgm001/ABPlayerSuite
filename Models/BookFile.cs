@@ -13,4 +13,7 @@ public class BookFile
 
     /// <summary>First usable embedded cover from tags (JPEG/PNG/etc. raw bytes), if any.</summary>
     public byte[]? CoverImage { get; set; }
+
+    /// <summary>MIME type from tag (e.g. <c>image/jpeg</c>) for <see cref="CoverImage"/> decoding.</summary>
+    public string? CoverMimeType { get; set; }
 }

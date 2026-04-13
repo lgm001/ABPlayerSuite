@@ -47,6 +47,7 @@ public sealed class BookScan
                     ? TimeSpan.FromSeconds(durationSeconds)
                     : null;
 
+                var (coverBytes, coverMime) = CopyEmbeddedCover(track);
                 book.Files.Add(new BookFile
                 {
                     FilePath = file,
@@ -56,7 +57,8 @@ public sealed class BookScan
                     TrackNumber = track.TrackNumber > 0 ? track.TrackNumber : null,
                     TrackTotal = track.TrackTotal > 0 ? track.TrackTotal : null,
                     Duration = duration,
-                    CoverImage = CopyEmbeddedCover(track),
+                    CoverImage = coverBytes,
+                    CoverMimeType = coverMime,
                 });
             }
             catch
@@ -80,7 +82,7 @@ public sealed class BookScan
     /// Prefer front-cover art, then any picture with payload. Accessing <see cref="Track.EmbeddedPictures"/>
     /// triggers ATL lazy-load of picture binaries (library calls <c>Update(true)</c> internally).
     /// </summary>
-    private static byte[]? CopyEmbeddedCover(Track track)
+    private static (byte[]? Bytes, string? Mime) CopyEmbeddedCover(Track track)
     {
         static PictureInfo? PickPicture(IList<PictureInfo> pics)
         {
@@ -107,15 +109,16 @@ public sealed class BookScan
 
         var pics = track.EmbeddedPictures;
         if (pics is not { Count: > 0 })
-            return null;
+            return (null, null);
 
         var pic = PickPicture(pics) ?? pics.FirstOrDefault(p => p.PictureData is { Length: > 0 });
         if (pic?.PictureData is not { Length: > 0 } bytes)
-            return null;
+            return (null, null);
 
         var copy = new byte[bytes.Length];
         Buffer.BlockCopy(bytes, 0, copy, 0, bytes.Length);
-        return copy;
+        var mime = string.IsNullOrWhiteSpace(pic.MimeType) ? null : pic.MimeType.Trim();
+        return (copy, mime);
     }
 
     private static bool IsAudio(string path)

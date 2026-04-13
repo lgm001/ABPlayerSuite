@@ -59,6 +59,9 @@ public class BookMetadata
     // --- Artwork ---
     public byte[]? CoverImage { get; set; }
 
+    /// <summary>MIME type for <see cref="CoverImage"/> (from embedded tag), e.g. <c>image/jpeg</c>.</summary>
+    public string? CoverMimeType { get; set; }
+
     // --- File Info ---
     public string? MediaType { get; set; }
     public string? FilePath { get; set; }

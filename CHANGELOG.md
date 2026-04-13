@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Library scan:** embedded artwork from tags via **`ATL.Track.EmbeddedPictures`** ( **`PictureInfo.PictureData`** ), preferring **front cover** when present; **`BookFile.CoverImage`** flows into **`BookMetadata.CoverImage`** for **`BookViewControl`** tiles.
+- **Library scan:** embedded artwork from tags via **`ATL.Track.EmbeddedPictures`** ( **`PictureInfo.PictureData`** + **`PictureInfo.MimeType`** ), preferring **front cover** when present; **`BookFile.CoverImage`** / **`CoverMimeType`** flow into **`BookMetadata`** and **`BookViewControl`** decodes with a **MIME-aware** **`BitmapDecoder`** path, then WIC sniff / **`BitmapImage`** fallback.
 
 ### Changed
 

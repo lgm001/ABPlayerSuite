@@ -69,15 +69,74 @@ public partial class BookViewControl : UserControl
         }
     }
 
-    private static ImageSource DecodeCoverBytes(byte[] bytes)
+    private static string? NormalizeCoverMime(string? mimeType)
     {
-        var image = new BitmapImage();
-        image.BeginInit();
-        image.CacheOption = BitmapCacheOption.OnLoad;
-        image.StreamSource = new MemoryStream(bytes);
-        image.EndInit();
-        image.Freeze();
-        return image;
+        if (string.IsNullOrWhiteSpace(mimeType))
+            return null;
+        var m = mimeType.Trim().ToLowerInvariant();
+        return m switch
+        {
+            "jpg" or "jpeg" => "image/jpeg",
+            "png" => "image/png",
+            "gif" => "image/gif",
+            "bmp" => "image/bmp",
+            "tif" or "tiff" => "image/tiff",
+            "webp" => "image/webp",
+            _ => m
+        };
+    }
+
+    private static ImageSource DecodeCoverBytes(byte[] bytes, string? mimeType)
+    {
+        var mime = NormalizeCoverMime(mimeType);
+        if (!string.IsNullOrEmpty(mime))
+        {
+            try
+            {
+                using var stream = new MemoryStream(bytes, writable: false);
+                BitmapDecoder? decoder = mime switch
+                {
+                    "image/jpeg" or "image/jpg" or "image/pjpeg" => new JpegBitmapDecoder(
+                        stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad),
+                    "image/png" => new PngBitmapDecoder(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad),
+                    "image/gif" => new GifBitmapDecoder(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad),
+                    "image/bmp" or "image/x-ms-bmp" or "image/x-windows-bmp" => new BmpBitmapDecoder(
+                        stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad),
+                    "image/tiff" or "image/tif" => new TiffBitmapDecoder(
+                        stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad),
+                    _ => null
+                };
+                if (decoder is not null)
+                {
+                    var frame = decoder.Frames[0];
+                    frame.Freeze();
+                    return frame;
+                }
+            }
+            catch
+            {
+                // Fall through to sniffing / BitmapImage.
+            }
+        }
+
+        try
+        {
+            using var stream = new MemoryStream(bytes, writable: false);
+            var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+            var frame = decoder.Frames[0];
+            frame.Freeze();
+            return frame;
+        }
+        catch
+        {
+            var image = new BitmapImage();
+            image.BeginInit();
+            image.CacheOption = BitmapCacheOption.OnLoad;
+            image.StreamSource = new MemoryStream(bytes);
+            image.EndInit();
+            image.Freeze();
+            return image;
+        }
     }
 
     private void ApplyCoverSource()
@@ -94,7 +153,7 @@ public partial class BookViewControl : UserControl
 
         try
         {
-            CoverArtImage.Source = DecodeCoverBytes(bytes);
+            CoverArtImage.Source = DecodeCoverBytes(bytes, Book?.CoverMimeType);
         }
         catch
         {

@@ -43,6 +43,7 @@ namespace ABPlayerSuite
                 Duration = file.Duration,
                 FilePath = path,
                 CoverImage = file.CoverImage,
+                CoverMimeType = file.CoverMimeType,
             };
         }
 
