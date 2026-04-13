@@ -17,7 +17,8 @@
                  ResizeMode="CanResizeWithGrip"
                  WindowStartupLocation="CenterScreen"
                  mc:Ignorable="d"
-                 TitleCharacterCasing="Normal">
+                 TitleCharacterCasing="Normal"
+                 UseLayoutRounding="True">
     <mah:MetroWindow.TitleTemplate>
         <DataTemplate>
             <TextBlock Margin="8,0,8,0"
@@ -46,6 +47,14 @@
         </DataTemplate>
     </mah:MetroWindow.Resources>
     <Grid Margin="0">
+        <Border Background="{DynamicResource MahApps.Brushes.Gray10}"
+                IsHitTestVisible="False" />
+        <Image IsHitTestVisible="False"
+               Opacity="0.65"
+               Source="pack://application:,,,/ABPlayerSuite;component/Assets/Images/background.png"
+               Stretch="UniformToFill" />
+        <Grid Margin="0"
+              Panel.ZIndex="1">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
@@ -168,5 +177,6 @@
                 </Grid>
             </ma:HamburgerMenu.Content>
         </ma:HamburgerMenu>
+        </Grid>
     </Grid>
 </mah:MetroWindow>
