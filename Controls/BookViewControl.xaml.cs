@@ -2,6 +2,7 @@ using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using ABPlayerSuite.Models;
@@ -30,6 +31,12 @@ public partial class BookViewControl : UserControl
         InitializeComponent();
         Loaded += (_, _) => ApplyCoverSource();
     }
+
+    private void CardRoot_MouseEnter(object sender, MouseEventArgs e) =>
+        HoverOverlayGrid.Visibility = Visibility.Visible;
+
+    private void CardRoot_MouseLeave(object sender, MouseEventArgs e) =>
+        HoverOverlayGrid.Visibility = Visibility.Collapsed;
 
     private void PlayHover_Click(object sender, RoutedEventArgs e)
     {

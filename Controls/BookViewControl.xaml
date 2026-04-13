@@ -44,12 +44,15 @@
         </Style>
     </UserControl.Resources>
 
-    <Border Padding="0"
+    <Border x:Name="CardRoot"
+            Padding="0"
             HorizontalAlignment="Stretch"
             Background="White"
             BorderBrush="#718096"
             BorderThickness="1"
             CornerRadius="8,8,0,0"
+            MouseEnter="CardRoot_MouseEnter"
+            MouseLeave="CardRoot_MouseLeave"
             SnapsToDevicePixels="True">
         <Grid>
             <Grid DataContext="{Binding Book, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}">
@@ -119,20 +122,10 @@
                 </Border>
             </Grid>
 
-            <Grid Panel.ZIndex="2"
+            <Grid x:Name="HoverOverlayGrid"
+                  Panel.ZIndex="2"
                   IsHitTestVisible="True"
                   Visibility="Collapsed">
-                <Grid.Style>
-                    <Style TargetType="Grid">
-                        <Setter Property="Visibility" Value="Collapsed" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
-                                         Value="True">
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Grid.Style>
 
                 <Border Background="#66000000"
                         CornerRadius="8,8,0,0"
