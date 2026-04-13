@@ -1,0 +1,26 @@
+﻿<Application x:Class="ABPlayerSuite.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ABPlayerSuite"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Dark.Steel.xaml" />
+
+                <ResourceDictionary>
+                    <SolidColorBrush x:Key="TextSecondary" Color="#A0A0A8" />
+                    <FontFamily x:Key="EmbeddedUiFont">pack://application:,,,/ABPlayerSuite;component/Assets/Fonts/JetBrainsMono-Regular.ttf#JetBrains Mono</FontFamily>
+                    <Style TargetType="{x:Type Window}">
+                        <Setter Property="FontFamily" Value="{StaticResource EmbeddedUiFont}" />
+                    </Style>
+                </ResourceDictionary>
+
+                <ResourceDictionary Source="/Assets/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

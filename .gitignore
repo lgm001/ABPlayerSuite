@@ -1,0 +1,15 @@
+## Build outputs
+bin/
+obj/
+out/
+
+## Visual Studio / Rider
+.vs/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+.idea/
+
+# Large local font collections (not referenced by ABPlayerSuite.csproj)
+Assets/Fonts/*.ttc

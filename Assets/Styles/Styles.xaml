@@ -1,0 +1,36 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ========================= -->
+    <!--   CORE THEME OVERRIDES    -->
+    <!-- ========================= -->
+
+    <!-- Base background (charcoal) -->
+    <Color x:Key="ThemeColor">#0A0A0B</Color>
+
+    <!-- Accent (cyan telemetry) -->
+    <Color x:Key="AccentColor">#32D1F0</Color>
+
+    <!-- Ultra-dark green panel -->
+    <Color x:Key="Dashboard.PanelBackgroundColor">#0C120C</Color>
+
+    <!-- Text colours -->
+    <Color x:Key="Dashboard.TextPrimaryColor">#E6E6E8</Color>
+    <Color x:Key="Dashboard.TextSecondaryColor">#9AA09A</Color>
+
+    <!-- ========================= -->
+    <!--         BRUSHES           -->
+    <!-- ========================= -->
+
+    <!-- MahApps theme brushes -->
+    <SolidColorBrush x:Key="ThemeColorBrush" Color="#0A0A0B" />
+    <SolidColorBrush x:Key="AccentColorBrush" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#111113" />
+
+
+    <!-- Dashboard brushes (your original naming contract) -->
+    <SolidColorBrush x:Key="Dashboard.TextPrimary" Color="{StaticResource Dashboard.TextPrimaryColor}" />
+    <SolidColorBrush x:Key="Dashboard.TextSecondary" Color="{StaticResource Dashboard.TextSecondaryColor}" />
+    <SolidColorBrush x:Key="Dashboard.PanelBackground" Color="{StaticResource Dashboard.PanelBackgroundColor}" />
+
+</ResourceDictionary>
