@@ -29,6 +29,9 @@ namespace ABPlayerSuite
         private CancellationTokenSource? _pathSuggestCts;
         private int _pathSuggestSeq;
 
+        /// <summary>1 while a library scan is in progress (prevents overlapping scans).</summary>
+        private int _libraryScanBusy;
+
         public ObservableCollection<BookMetadata> LibraryPreviewItems { get; } = new();
 
         public MainWindow()
@@ -323,11 +326,15 @@ namespace ABPlayerSuite
             }
         }
 
-        private void StartScan_Click(object sender, RoutedEventArgs e)
+        private async void StartScan_Click(object sender, RoutedEventArgs e)
         {
+            if (Interlocked.CompareExchange(ref _libraryScanBusy, 1, 0) != 0)
+                return;
+
             var raw = LibraryPathTextBox.Text?.Trim() ?? string.Empty;
             if (string.IsNullOrEmpty(raw))
             {
+                Interlocked.Exchange(ref _libraryScanBusy, 0);
                 System.Windows.MessageBox.Show(
                     "Select a folder first (Browse …), or type a path in the box.",
                     "Scan library",
@@ -343,6 +350,7 @@ namespace ABPlayerSuite
             }
             catch (Exception ex)
             {
+                Interlocked.Exchange(ref _libraryScanBusy, 0);
                 System.Windows.MessageBox.Show(
                     $"Invalid path:\n{ex.Message}",
                     "Scan library",
@@ -353,6 +361,7 @@ namespace ABPlayerSuite
 
             if (!Directory.Exists(fullPath))
             {
+                Interlocked.Exchange(ref _libraryScanBusy, 0);
                 System.Windows.MessageBox.Show(
                     $"Folder not found:\n{fullPath}",
                     "Scan library",
@@ -361,22 +370,37 @@ namespace ABPlayerSuite
                 return;
             }
 
+            BtnStartScan.IsEnabled = false;
             try
             {
-                var scanner = new BookScan(fullPath);
-                scanner.Scan();
-                var book = scanner.Result;
+                Book book;
+                try
+                {
+                    book = await Task.Run(() =>
+                    {
+                        var scanner = new BookScan(fullPath);
+                        scanner.Scan();
+                        return scanner.Result;
+                    }).ConfigureAwait(true);
+                }
+                catch (Exception ex)
+                {
+                    System.Windows.MessageBox.Show(
+                        ex.Message,
+                        "Scan failed",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                    return;
+                }
+
                 LibraryPreviewItems.Clear();
                 foreach (var file in book.Files)
                     LibraryPreviewItems.Add(MetadataFromBookFile(file, book.Album));
             }
-            catch (Exception ex)
+            finally
             {
-                System.Windows.MessageBox.Show(
-                    ex.Message,
-                    "Scan failed",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
+                BtnStartScan.IsEnabled = true;
+                Interlocked.Exchange(ref _libraryScanBusy, 0);
             }
         }
 

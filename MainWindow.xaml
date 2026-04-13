@@ -126,7 +126,7 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <Grid Grid.Row="0"
-                          Margin="0,0,0,12">
+                          Margin="0,6,0,12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
@@ -144,6 +144,7 @@
                                       Icon="PhotoFilm" />
 
                         <Grid Grid.Column="1"
+                              
                               MinHeight="36">
                             <TextBox x:Name="LibraryPathTextBox"
                                      MinHeight="36"
@@ -199,7 +200,8 @@
                                           Icon="FolderOpen" />
                         </Button>
 
-                        <Button Grid.Column="3"
+                        <Button x:Name="BtnStartScan"
+                                Grid.Column="3"
                                 Width="40"
                                 Height="36"
                                 Margin="8,0,0,0"
@@ -208,7 +210,7 @@
                                 Click="StartScan_Click"
                                 Cursor="Hand"
                                 Style="{StaticResource MahApps.Styles.Button.Square}"
-                                ToolTip="Scan folder for audio files">
+                                ToolTip="Scan folder for audio files (runs in background)">
                             <fa:IconImage Width="18"
                                           Height="18"
                                           Foreground="{DynamicResource MahApps.Brushes.Text}"
