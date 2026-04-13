@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using ControlzEx.Theming;
 
 namespace ABPlayerSuite
 {
@@ -6,8 +7,8 @@ namespace ABPlayerSuite
     {
         protected override void OnStartup(StartupEventArgs e)
         {
-            ThemeManagerEx.EnsureThemeSlot(this);
             base.OnStartup(e);
+            ThemeManager.Current.ChangeTheme(this, ThemeManager.BaseColorDark, "Steel");
         }
     }
 }

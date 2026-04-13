@@ -7,13 +7,9 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
 
-                <!-- MahApps core -->
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
-
-                <!-- THEME SLOT (index 2). x:Key is not valid inside MergedDictionaries (MC3023); use x:Name for this slot. -->
-                <ResourceDictionary x:Name="ThemeDictionary"
-                                    Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Dark.Steel.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Dark.Steel.xaml" />
 
                 <ResourceDictionary>
                     <SolidColorBrush x:Key="TextSecondary" Color="#A0A0A8" />

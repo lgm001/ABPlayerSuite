@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Hamburger **options** strip: **Theme** toggles MahApps **Steel** base between dark and light (`Dark.Steel` / `Light.Steel` via `ThemeManager.Current.ChangeTheme`), and **Settings** placeholder entry at the bottom.
+- Hamburger **options** strip: **Theme** toggles MahApps **Steel** base between dark and light using **ControlzEx** **`ThemeManager.Current.ChangeTheme(Application.Current, baseColor, "Steel")`** (same approach as [MahAppsMetroThemesSample](https://github.com/punker76/code-samples#mahappsmetro-themes)), and **Settings** placeholder entry at the bottom.
 - **FluentIcons.Wpf** `SymbolIcon` for options: **WeatherMoon** when the app is in dark mode and **WeatherSunny** in light mode; **Settings** uses the `Settings` symbol.
 
 ### Changed
@@ -19,8 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Theme toggle:** MahApps raises **`ItemInvoked`** for pane items (including options), not **`OptionsItemClick`** in this configuration, so the handler uses **`Menu.ItemInvoked`** with **`IsItemOptions`**.
-- **Theme swap:** **`ThemeManagerEx.SetTheme`** assigns **`Application.Current.Resources.MergedDictionaries[2]`** to a new **`ResourceDictionary`** with the **Dark.Steel** or **Light.Steel** pack URI. **`App.OnStartup`** calls **`ThemeManagerEx.EnsureThemeSlot`** so slot 2 is a MahApps Steel theme before the main window runs.
-- **Note:** WPF does not allow **`x:Key`** on dictionaries inside **`MergedDictionaries`** (MC3023). The theme slot uses **`x:Name="ThemeDictionary"`** and an XML comment marking **index 2**.
+- **Theme swap:** Removed custom **`ThemeManagerEx`** merged-dictionary index assignment. **`App.xaml`** uses normal MahApps merges only (no **`x:Key`** / **`x:Name`** on merged theme dictionaries — those are invalid or misleading there). Runtime theme uses **`ThemeManager.Current.ChangeTheme`** from **ControlzEx** (MahApps [themes sample](https://github.com/punker76/code-samples#mahappsmetro-themes)); **`App.OnStartup`** calls **`ChangeTheme(this, BaseColorDark, "Steel")`** after **`base.OnStartup`** to align with the manager.
 
 ## [0.1.0] - 2026-04-13
 
