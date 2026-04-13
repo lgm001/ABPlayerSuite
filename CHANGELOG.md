@@ -18,8 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **Theme toggle:** MahApps raises **`ItemInvoked`** for pane items (including options), not **`OptionsItemClick`** in this configuration, so the handler was switched to **`Menu.ItemInvoked`** with **`IsItemOptions`**.
-- **Theme swap:** Removed the static **`Dark.Steel.xaml`** merge from `App.xaml` so **`ThemeManager.Current.ChangeTheme`** can replace the MahApps theme; the app now applies **Dark + Steel** once in **`App.OnStartup`**, then the window toggles **Dark** / **Light** + **Steel** at runtime.
+- **Theme toggle:** MahApps raises **`ItemInvoked`** for pane items (including options), not **`OptionsItemClick`** in this configuration, so the handler uses **`Menu.ItemInvoked`** with **`IsItemOptions`**.
+- **Theme swap:** **`ThemeManager.ChangeTheme`** without the normal merged MahApps theme produced a blank/black UI. The app again merges **`Dark.Steel.xaml`** in `App.xaml`, and runtime toggling **replaces that merged `ResourceDictionary`** between **`Dark.Steel`** and **`Light.Steel`** pack URIs via **`MahAppsSteelTheme.Apply`**.
 
 ## [0.1.0] - 2026-04-13
 

@@ -1,5 +1,4 @@
 ﻿using System.Windows;
-using ControlzEx.Theming;
 using FluentIcons.Common;
 using FluentIcons.Wpf;
 using MahApps.Metro.Controls;
@@ -21,12 +20,7 @@ namespace ABPlayerSuite
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             _themeToggleIcon = FindThemeToggleSymbol();
-            var detected = ThemeManager.Current.DetectTheme(Application.Current);
-            if (detected is { } theme)
-            {
-                _isDarkTheme = theme.BaseColorScheme != ThemeManager.BaseColorLight;
-            }
-
+            _isDarkTheme = MahAppsSteelTheme.IsDarkThemeActive();
             SyncThemeToggleIcon();
         }
 
@@ -68,21 +62,8 @@ namespace ABPlayerSuite
         private void ToggleApplicationTheme()
         {
             _isDarkTheme = !_isDarkTheme;
-            ApplyMahAppsSteelTheme(_isDarkTheme);
+            MahAppsSteelTheme.Apply(_isDarkTheme);
             SyncThemeToggleIcon();
-        }
-
-        private static void ApplyMahAppsSteelTheme(bool dark)
-        {
-            var app = Application.Current;
-            if (dark)
-            {
-                ThemeManager.Current.ChangeTheme(app, ThemeManager.BaseColorDark, "Steel");
-            }
-            else
-            {
-                ThemeManager.Current.ChangeTheme(app, ThemeManager.BaseColorLight, "Steel");
-            }
         }
 
         private void SyncThemeToggleIcon()
