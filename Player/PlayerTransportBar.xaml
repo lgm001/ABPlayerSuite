@@ -118,21 +118,46 @@
 
             <Border MinHeight="28"
                     Margin="0,14,0,0"
-                    Padding="0,8"
+                    Padding="8,8"
                     Background="{StaticResource Media.TransportSliderTrack}"
                     CornerRadius="4"
                     VerticalAlignment="Center">
-                <Slider x:Name="PositionSlider"
-                        VerticalAlignment="Center"
-                        IsMoveToPointEnabled="True"
-                        LargeChange="0.1"
-                        Maximum="1"
-                        Minimum="0"
-                        SmallChange="0.02"
-                        Value="0"
-                        PreviewMouseLeftButtonDown="PositionSlider_OnPreviewMouseLeftButtonDown"
-                        PreviewMouseLeftButtonUp="PositionSlider_OnPreviewMouseLeftButtonUp"
-                        LostMouseCapture="PositionSlider_OnLostMouseCapture" />
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               MinWidth="52"
+                               Margin="0,0,8,0"
+                               VerticalAlignment="Center"
+                               FontSize="10"
+                               Foreground="{DynamicResource MahApps.Brushes.Text}"
+                               Text="{Binding CurrentTimeDisplay}"
+                               TextAlignment="Right" />
+                    <Slider x:Name="PositionSlider"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            IsMoveToPointEnabled="True"
+                            LargeChange="0.1"
+                            Maximum="1"
+                            Minimum="0"
+                            SmallChange="0.02"
+                            Value="0"
+                            PreviewMouseLeftButtonDown="PositionSlider_OnPreviewMouseLeftButtonDown"
+                            PreviewMouseLeftButtonUp="PositionSlider_OnPreviewMouseLeftButtonUp"
+                            LostMouseCapture="PositionSlider_OnLostMouseCapture" />
+                    <TextBlock Grid.Column="2"
+                               MinWidth="52"
+                               Margin="8,0,0,0"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               FontSize="10"
+                               Foreground="{DynamicResource MahApps.Brushes.Text}"
+                               Text="{Binding RemainingTimeDisplay}"
+                               TextAlignment="Right" />
+                </Grid>
             </Border>
 
             <StackPanel Margin="0,12,0,0">

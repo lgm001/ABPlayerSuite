@@ -24,6 +24,8 @@ public sealed class MediaPlaybackService : INotifyPropertyChanged
 
     private string _nowPlayingTitle = IdleTitle;
     private string _nowPlayingSubtitle = IdleSubtitle;
+    private string _currentTimeDisplay = "0:00";
+    private string _remainingTimeDisplay = "0:00";
     private double _transportPositionNormalized;
     private bool _isPlaying;
 
@@ -61,6 +63,20 @@ public sealed class MediaPlaybackService : INotifyPropertyChanged
     {
         get => _isPlaying;
         private set => SetField(ref _isPlaying, value);
+    }
+
+    /// <summary>Elapsed position (H:MM:SS or M:SS).</summary>
+    public string CurrentTimeDisplay
+    {
+        get => _currentTimeDisplay;
+        private set => SetField(ref _currentTimeDisplay, value);
+    }
+
+    /// <summary>Time remaining in the current file (same format as <see cref="CurrentTimeDisplay"/>).</summary>
+    public string RemainingTimeDisplay
+    {
+        get => _remainingTimeDisplay;
+        private set => SetField(ref _remainingTimeDisplay, value);
     }
 
     public bool HasActiveOutput => _output != null;
@@ -103,6 +119,7 @@ public sealed class MediaPlaybackService : INotifyPropertyChanged
             NowPlayingSubtitle = string.IsNullOrWhiteSpace(subtitle) ? Path.GetDirectoryName(full) ?? IdleSubtitle : subtitle!;
             IsPlaying = true;
             TransportPositionNormalized = 0;
+            RefreshTimeDisplays();
             _positionTimer.Start();
             Raise(nameof(HasActiveOutput));
         }
@@ -124,12 +141,14 @@ public sealed class MediaPlaybackService : INotifyPropertyChanged
                 _output.Pause();
                 IsPlaying = false;
                 _positionTimer.Stop();
+                RefreshTimeDisplays();
             }
             else if (_output.PlaybackState == PlaybackState.Paused)
             {
                 _output.Play();
                 IsPlaying = true;
                 _positionTimer.Start();
+                RefreshTimeDisplays();
             }
         }
     }
@@ -156,6 +175,7 @@ public sealed class MediaPlaybackService : INotifyPropertyChanged
             var clamped = Math.Clamp(normalized, 0d, 1d);
             _reader.CurrentTime = TimeSpan.FromTicks((long)(total.Ticks * clamped));
             TransportPositionNormalized = clamped;
+            RefreshTimeDisplays();
         }
     }
 
@@ -189,6 +209,7 @@ public sealed class MediaPlaybackService : INotifyPropertyChanged
 
             var pos = _reader.CurrentTime;
             TransportPositionNormalized = pos.TotalSeconds / total.TotalSeconds;
+            RefreshTimeDisplays();
         }
     }
 
@@ -241,6 +262,7 @@ public sealed class MediaPlaybackService : INotifyPropertyChanged
         _reader = null;
         IsPlaying = false;
         TransportPositionNormalized = 0;
+        RefreshTimeDisplays();
         Raise(nameof(HasActiveOutput));
 
         if (updateUi)
@@ -248,6 +270,38 @@ public sealed class MediaPlaybackService : INotifyPropertyChanged
             NowPlayingTitle = IdleTitle;
             NowPlayingSubtitle = IdleSubtitle;
         }
+    }
+
+    private void RefreshTimeDisplays()
+    {
+        if (_reader is null)
+        {
+            CurrentTimeDisplay = "0:00";
+            RemainingTimeDisplay = "0:00";
+            return;
+        }
+
+        var total = _reader.TotalTime;
+        var pos = _reader.CurrentTime;
+        var rem = total - pos;
+        if (rem < TimeSpan.Zero)
+            rem = TimeSpan.Zero;
+
+        CurrentTimeDisplay = FormatTrackHms(pos);
+        RemainingTimeDisplay = FormatTrackHms(rem);
+    }
+
+    private static string FormatTrackHms(TimeSpan ts)
+    {
+        if (ts < TimeSpan.Zero)
+            ts = TimeSpan.Zero;
+
+        var h = (int)ts.TotalHours;
+        if (h > 0)
+            return $"{h}:{ts.Minutes:D2}:{ts.Seconds:D2}";
+
+        var m = (int)ts.TotalMinutes;
+        return $"{m}:{ts.Seconds:D2}";
     }
 
     private void SetField<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
