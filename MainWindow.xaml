@@ -97,6 +97,7 @@
 
             <ma:HamburgerMenu.Content>
                 <Grid>
+                    <!-- Footer row removed with caption; add RowDefinition Height="Auto" before uncommenting footer. -->
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
