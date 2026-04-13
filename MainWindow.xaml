@@ -143,13 +143,45 @@
                                       Foreground="{DynamicResource MahApps.Brushes.Gray4}"
                                       Icon="PhotoFilm" />
 
-                        <TextBox x:Name="LibraryPathTextBox"
-                                 Grid.Column="1"
-                                 MinHeight="36"
-                                 VerticalContentAlignment="Center"
-                                 ma:TextBoxHelper.ClearTextButton="True"
-                                 ma:TextBoxHelper.Watermark="Select a folder, then press Scan…"
-                                 SpellCheck.IsEnabled="False" />
+                        <Grid Grid.Column="1"
+                              MinHeight="36">
+                            <TextBox x:Name="LibraryPathTextBox"
+                                     MinHeight="36"
+                                     VerticalContentAlignment="Center"
+                                     ma:TextBoxHelper.ClearTextButton="True"
+                                     ma:TextBoxHelper.Watermark="Select a folder, then press Scan…"
+                                     SpellCheck.IsEnabled="False"
+                                     ToolTip="Library folder path (Alt+D to focus)"
+                                     LostFocus="LibraryPathTextBox_OnLostFocus"
+                                     PreviewKeyDown="LibraryPathTextBox_OnPreviewKeyDown"
+                                     TextChanged="LibraryPathTextBox_OnTextChanged" />
+
+                            <Popup x:Name="PathSuggestPopup"
+                                   AllowsTransparency="True"
+                                   Placement="Bottom"
+                                   PlacementTarget="{Binding ElementName=LibraryPathTextBox}"
+                                   StaysOpen="True"
+                                   PopupAnimation="Fade">
+                                <Border MinWidth="{Binding ActualWidth, ElementName=LibraryPathTextBox}"
+                                        MaxHeight="220"
+                                        Background="{DynamicResource MahApps.Brushes.Gray8}"
+                                        BorderBrush="{DynamicResource MahApps.Brushes.Gray6}"
+                                        BorderThickness="1"
+                                        CornerRadius="2"
+                                        SnapsToDevicePixels="True">
+                                    <ListBox x:Name="PathSuggestList"
+                                             MaxHeight="220"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             FontSize="12"
+                                             Foreground="{DynamicResource MahApps.Brushes.Text}"
+                                             KeyboardNavigation.DirectionalNavigation="Contained"
+                                             MouseDoubleClick="PathSuggestList_OnMouseDoubleClick"
+                                             PreviewMouseLeftButtonUp="PathSuggestList_OnPreviewMouseLeftButtonUp"
+                                             SelectionMode="Single" />
+                                </Border>
+                            </Popup>
+                        </Grid>
 
                         <Button Grid.Column="2"
                                 Width="40"
