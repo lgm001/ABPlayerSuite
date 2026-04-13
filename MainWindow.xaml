@@ -115,7 +115,7 @@
                                 Content="Start Scan"
                                 DockPanel.Dock="Right" />
                         <TextBlock Foreground="{StaticResource Dashboard.TextPrimary}"
-                                   Text="Audiobook library and player shell. Below: preview wrap grid of book tiles using mock metadata from a sample folder listing (durations are placeholders). Use Start Scan to read the Dune collection folder with ATL. Home / Library / Theme / Settings as before."
+                                   Text="Audiobook library shell. Start Scan reads the Dune collection folder with ATL and fills the tile grid below (one tile per audio file). Home / Library / Theme / Settings as before."
                                    TextWrapping="Wrap" />
                     </DockPanel>
                     <Grid Grid.Row="1">

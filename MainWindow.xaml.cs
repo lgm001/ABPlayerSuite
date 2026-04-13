@@ -14,33 +14,6 @@ namespace ABPlayerSuite
 {
     public partial class MainWindow : MetroWindow
     {
-        private static readonly string[] LibraryPreviewFileNames =
-        [
-            "01. Dune.m4b",
-            "01. House Atreides.m4b",
-            "01. Paul of Dune.m4b",
-            "01. The Butlerian Jihad.m4b",
-            "02. Dune Messiah.m4b",
-            "02. House Harkonnen.m4b",
-            "02. The Machine Crusade.m4b",
-            "02. The Winds of Dune.m4b",
-            "03. Children of Dune.m4b",
-            "03. House Corrino.m4b",
-            "03. The Battle of Corrin.m4b",
-            "04. God Emperor of Dune.m4b",
-            "05. Heretics of Dune.m4b",
-            "06. Chapterhouse_ Dune.m4b",
-            "07. Hunters of Dune.m4b",
-            "08. Sandworms of Dune.m4b",
-            "Hunters of Dune.m4b",
-            "Mentats of Dune.jpg",
-            "Mentats of Dune Part 1.mp3",
-            "Mentats of Dune Part 2.mp3",
-            "Mentats of Dune Part 3.mp3",
-            "Sandworms of Dune.m4b",
-            "Sisterhood of Dune.m4b",
-        ];
-
         private SymbolIcon? _themeToggleIcon;
         private bool _isDarkTheme = true;
 
@@ -50,24 +23,25 @@ namespace ABPlayerSuite
         {
             InitializeComponent();
             DataContext = this;
-            foreach (var fileName in LibraryPreviewFileNames)
-                LibraryPreviewItems.Add(CreatePreviewBook(fileName));
-
             Loaded += OnLoaded;
             Menu.OptionsItemClick += Menu_OnOptionsItemClick;
         }
 
-        private static BookMetadata CreatePreviewBook(string fileName)
+        private static BookMetadata MetadataFromBookFile(BookFile file, string? bookAlbum)
         {
-            var ext = (Path.GetExtension(fileName) ?? ".m4b").TrimStart('.').ToLowerInvariant();
-            var title = Path.GetFileNameWithoutExtension(fileName) ?? fileName;
-            var minutes = Math.Abs(title.GetHashCode(StringComparison.Ordinal) % 1140) + 60;
+            var path = file.FilePath ?? string.Empty;
+            var ext = (Path.GetExtension(path)).TrimStart('.').ToLowerInvariant();
+            var title = !string.IsNullOrWhiteSpace(file.Title)
+                ? file.Title!
+                : Path.GetFileNameWithoutExtension(path);
             return new BookMetadata
             {
                 Title = title,
-                MediaType = ext,
-                Duration = TimeSpan.FromMinutes(minutes),
-                FilePath = $@"D:\Audiobooks\Dune Extended\{fileName}",
+                Subtitle = !string.IsNullOrWhiteSpace(file.Album) ? file.Album : bookAlbum,
+                Author = file.Artist,
+                MediaType = string.IsNullOrEmpty(ext) ? null : ext,
+                Duration = file.Duration,
+                FilePath = path,
                 CoverImage = null,
             };
         }
@@ -75,14 +49,23 @@ namespace ABPlayerSuite
         private void StartScan_Click(object sender, RoutedEventArgs e)
         {
             const string path = @"D:\Media.Library\_Audiobooks\Frank Herbert\Dune - Audiobook Collection 2015";
-            var scanner = new BookScan(path);
-            scanner.Scan();
-            var book = scanner.Result;
-            MessageBox.Show(
-                $"Scanned {book.Files.Count} files\nAlbum: {book.Album ?? "(none)"}",
-                "Scan Complete",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            try
+            {
+                var scanner = new BookScan(path);
+                scanner.Scan();
+                var book = scanner.Result;
+                LibraryPreviewItems.Clear();
+                foreach (var file in book.Files)
+                    LibraryPreviewItems.Add(MetadataFromBookFile(file, book.Album));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.Message,
+                    "Scan failed",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e)
