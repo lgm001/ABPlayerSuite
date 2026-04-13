@@ -13,7 +13,12 @@
 
                 <ResourceDictionary>
                     <SolidColorBrush x:Key="TextSecondary" Color="#A0A0A8" />
+                    <!-- Pack URIs: path segment uses %20 for spaces. #name = font family name inside the file. -->
                     <FontFamily x:Key="EmbeddedUiFont">pack://application:,,,/ABPlayerSuite;component/Assets/Fonts/JetBrainsMono-Regular.ttf#JetBrains Mono</FontFamily>
+                    <FontFamily x:Key="EmbeddedFont.NotJustGroovy">pack://application:,,,/ABPlayerSuite;component/Assets/Fonts/Not%20Just%20Groovy.ttf#Not Just Groovy</FontFamily>
+                    <FontFamily x:Key="EmbeddedFont.SGrIosevka">pack://application:,,,/ABPlayerSuite;component/Assets/Fonts/SGr-Iosevka-Regular.ttc#SGr Iosevka</FontFamily>
+                    <FontFamily x:Key="EmbeddedFont.SGrIosevkaBold">pack://application:,,,/ABPlayerSuite;component/Assets/Fonts/SGr-Iosevka-Bold.ttc#SGr Iosevka</FontFamily>
+                    <FontFamily x:Key="EmbeddedFont.SGrIosevkaHeavy">pack://application:,,,/ABPlayerSuite;component/Assets/Fonts/SGr-Iosevka-Heavy.ttc#SGr Iosevka</FontFamily>
                     <Style TargetType="{x:Type Window}">
                         <Setter Property="FontFamily" Value="{StaticResource EmbeddedUiFont}" />
                     </Style>

@@ -37,7 +37,7 @@
     </UserControl.Resources>
 
     <Border Padding="16,12"
-            Background="{StaticResource Media.TransportBarBackground}"
+            Background="{DynamicResource Media.TransportBarBackground}"
             CornerRadius="8,8,8,0"
             SnapsToDevicePixels="True">
         <StackPanel>
@@ -119,7 +119,7 @@
             <Border MinHeight="28"
                     Margin="0,14,0,0"
                     Padding="8,8"
-                    Background="{StaticResource Media.TransportSliderTrack}"
+                    Background="{DynamicResource Media.TransportSliderTrack}"
                     CornerRadius="4"
                     VerticalAlignment="Center">
                 <Grid VerticalAlignment="Center">

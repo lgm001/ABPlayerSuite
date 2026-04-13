@@ -18,6 +18,17 @@
                  WindowStartupLocation="CenterScreen"
                  mc:Ignorable="d"
                  TitleCharacterCasing="Normal">
+    <mah:MetroWindow.TitleTemplate>
+        <DataTemplate>
+            <TextBlock Margin="8,0,8,0"
+                       VerticalAlignment="Center"
+                       FontFamily="{StaticResource EmbeddedFont.NotJustGroovy}"
+                       FontSize="18"
+                       Foreground="{DynamicResource MahApps.Brushes.IdealForeground}"
+                       Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}"
+                       TextTrimming="CharacterEllipsis" />
+        </DataTemplate>
+    </mah:MetroWindow.TitleTemplate>
     <mah:MetroWindow.Resources>
         <DataTemplate x:Key="ABPlayerSuite.HamburgerMenuIconItemTemplate">
             <DockPanel Height="48" LastChildFill="True">

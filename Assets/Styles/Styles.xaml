@@ -33,10 +33,8 @@
     <SolidColorBrush x:Key="Dashboard.TextSecondary" Color="{StaticResource Dashboard.TextSecondaryColor}" />
     <SolidColorBrush x:Key="Dashboard.PanelBackground" Color="{StaticResource Dashboard.PanelBackgroundColor}" />
 
-    <!-- Media transport strip: mid gray, visually separate from MahApps hamburger / chrome -->
-    <Color x:Key="Media.TransportBarBackgroundColor">#5E616B</Color>
-    <Color x:Key="Media.TransportSliderTrackColor">#8E919C</Color>
-    <SolidColorBrush x:Key="Media.TransportBarBackground" Color="{StaticResource Media.TransportBarBackgroundColor}" />
-    <SolidColorBrush x:Key="Media.TransportSliderTrack" Color="{StaticResource Media.TransportSliderTrackColor}" />
+    <!-- Media transport: MahApps dark palette + accent (merged before this dictionary in App.xaml). -->
+    <SolidColorBrush x:Key="Media.TransportBarBackground" Color="{DynamicResource MahApps.Colors.Gray9}" />
+    <SolidColorBrush x:Key="Media.TransportSliderTrack" Color="{DynamicResource MahApps.Colors.Accent4}" />
 
 </ResourceDictionary>
