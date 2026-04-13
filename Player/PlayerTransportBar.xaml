@@ -37,7 +37,7 @@
 
     <Border Padding="16,12"
             Background="{StaticResource Media.TransportBarBackground}"
-            CornerRadius="8"
+            CornerRadius="8,8,8,0"
             SnapsToDevicePixels="True">
         <StackPanel>
             <StackPanel Orientation="Horizontal"

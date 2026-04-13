@@ -112,7 +112,7 @@
                            Grid.Row="1"
                            NavigationUIVisibility="Hidden" />
                     <player:PlayerTransportBar Grid.Row="2"
-                                               Margin="0,8,0,0" />
+                                               Margin="12,8,0,0" />
                     <!-- Footer caption (may restore later)
                     <TextBlock Grid.Row="3"
                                Margin="0,12,0,0"
