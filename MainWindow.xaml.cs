@@ -15,7 +15,7 @@ namespace ABPlayerSuite
         {
             InitializeComponent();
             Loaded += OnLoaded;
-            Menu.OptionsItemClick += Menu_OnOptionsItemClick;
+            Menu.ItemInvoked += Menu_OnItemInvoked;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e)
@@ -48,9 +48,9 @@ namespace ABPlayerSuite
             return null;
         }
 
-        private void Menu_OnOptionsItemClick(object sender, ItemClickEventArgs e)
+        private void Menu_OnItemInvoked(object sender, HamburgerMenuItemInvokedEventArgs e)
         {
-            if (e.ClickedItem is not HamburgerMenuIconItem item)
+            if (!e.IsItemOptions || e.InvokedItem is not HamburgerMenuIconItem item)
             {
                 return;
             }

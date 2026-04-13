@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Theme** was removed from the main hamburger item list and moved into **`OptionsItemsSource`** above **Settings** so both sit at the bottom of the pane.
 
+### Fixed
+
+- **Theme toggle:** MahApps raises **`ItemInvoked`** for pane items (including options), not **`OptionsItemClick`** in this configuration, so the handler was switched to **`Menu.ItemInvoked`** with **`IsItemOptions`**.
+- **Theme swap:** Removed the static **`Dark.Steel.xaml`** merge from `App.xaml` so **`ThemeManager.Current.ChangeTheme`** can replace the MahApps theme; the app now applies **Dark + Steel** once in **`App.OnStartup`**, then the window toggles **Dark** / **Light** + **Steel** at runtime.
+
 ## [0.1.0] - 2026-04-13
 
 ### Added
