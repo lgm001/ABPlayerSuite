@@ -3,6 +3,7 @@
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                  xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
+                 xmlns:fi="clr-namespace:FluentIcons.Wpf;assembly=FluentIcons.Wpf"
                  xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
                  xmlns:ma="http://metro.mahapps.com/winfx/xaml/controls"
                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -43,6 +44,7 @@
                           DisplayMode="CompactInline"
                           IsPaneOpen="True"
                           OpenPaneLength="280"
+                          OptionsItemTemplate="{StaticResource ABPlayerSuite.HamburgerMenuIconItemTemplate}"
                           Style="{StaticResource MahApps.Styles.HamburgerMenu}"
                           ItemTemplate="{StaticResource ABPlayerSuite.HamburgerMenuIconItemTemplate}">
 
@@ -64,16 +66,33 @@
                                           Icon="BookOpenReader" />
                         </ma:HamburgerMenuIconItem.Icon>
                     </ma:HamburgerMenuIconItem>
-                    <ma:HamburgerMenuIconItem Label="Theme" Tag="ThemePage">
+                </ma:HamburgerMenuItemCollection>
+            </ma:HamburgerMenu.ItemsSource>
+
+            <ma:HamburgerMenu.OptionsItemsSource>
+                <ma:HamburgerMenuItemCollection>
+                    <ma:HamburgerMenuIconItem Label="Theme" Tag="ThemeToggle">
                         <ma:HamburgerMenuIconItem.Icon>
-                            <fa:IconImage Width="20"
-                                          Height="20"
-                                          Foreground="{DynamicResource MahApps.Brushes.Text}"
-                                          Icon="Palette" />
+                            <fi:SymbolIcon Width="22"
+                                           Height="22"
+                                           FontSize="20"
+                                           Foreground="{DynamicResource MahApps.Brushes.Text}"
+                                           IconVariant="Regular"
+                                           Symbol="WeatherMoon" />
+                        </ma:HamburgerMenuIconItem.Icon>
+                    </ma:HamburgerMenuIconItem>
+                    <ma:HamburgerMenuIconItem Label="Settings" Tag="SettingsPage">
+                        <ma:HamburgerMenuIconItem.Icon>
+                            <fi:SymbolIcon Width="22"
+                                           Height="22"
+                                           FontSize="20"
+                                           Foreground="{DynamicResource MahApps.Brushes.Text}"
+                                           IconVariant="Regular"
+                                           Symbol="Settings" />
                         </ma:HamburgerMenuIconItem.Icon>
                     </ma:HamburgerMenuIconItem>
                 </ma:HamburgerMenuItemCollection>
-            </ma:HamburgerMenu.ItemsSource>
+            </ma:HamburgerMenu.OptionsItemsSource>
 
             <ma:HamburgerMenu.Content>
                 <Grid>
@@ -85,7 +104,7 @@
                     <TextBlock Grid.Row="0"
                                Margin="0,0,0,12"
                                Foreground="{StaticResource Dashboard.TextPrimary}"
-                               Text="Audiobook library and player shell. Use the navigation pane to switch between Home, Library, and Theme once those pages are wired up."
+                               Text="Audiobook library and player shell. Use Home and Library in the pane above; Theme (light/dark) and Settings sit in the options strip at the bottom."
                                TextWrapping="Wrap" />
                     <Frame x:Name="ContentFrame"
                            Grid.Row="1"

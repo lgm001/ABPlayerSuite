@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Hamburger **options** strip: **Theme** toggles MahApps **Steel** base between dark and light (`Dark.Steel` / `Light.Steel` via `ThemeManager.Current.ChangeTheme`), and **Settings** placeholder entry at the bottom.
+- **FluentIcons.Wpf** `SymbolIcon` for options: **WeatherMoon** when the app is in dark mode and **WeatherSunny** in light mode; **Settings** uses the `Settings` symbol.
+
+### Changed
+
+- **Theme** was removed from the main hamburger item list and moved into **`OptionsItemsSource`** above **Settings** so both sit at the bottom of the pane.
+
 ## [0.1.0] - 2026-04-13
 
 ### Added
