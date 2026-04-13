@@ -53,6 +53,7 @@
                                   Icon="BackwardStep" />
                 </Button>
                 <Button x:Name="BtnRewind"
+                        Margin="8,0,0,0"
                         Style="{StaticResource Media.IconOnlyButton}"
                         Click="PlaceholderTransport_Click"
                         ToolTip="Rewind">
@@ -62,6 +63,7 @@
                                   Icon="Backward" />
                 </Button>
                 <Button x:Name="BtnPlay"
+                        Margin="8,0,0,0"
                         Style="{StaticResource Media.IconOnlyButton}"
                         Click="PlaceholderTransport_Click"
                         ToolTip="Play">
@@ -71,6 +73,7 @@
                                   Icon="Play" />
                 </Button>
                 <Button x:Name="BtnFastForward"
+                        Margin="8,0,0,0"
                         Style="{StaticResource Media.IconOnlyButton}"
                         Click="PlaceholderTransport_Click"
                         ToolTip="Fast forward">
@@ -80,6 +83,7 @@
                                   Icon="Forward" />
                 </Button>
                 <Button x:Name="BtnNext"
+                        Margin="8,0,0,0"
                         Style="{StaticResource Media.IconOnlyButton}"
                         Click="PlaceholderTransport_Click"
                         ToolTip="Next track">
@@ -89,6 +93,7 @@
                                   Icon="ForwardStep" />
                 </Button>
                 <Button x:Name="BtnPlaylist"
+                        Margin="8,0,0,0"
                         Style="{StaticResource Media.IconOnlyButton}"
                         Click="PlaceholderTransport_Click"
                         ToolTip="Playlist">
@@ -98,6 +103,7 @@
                                   Icon="Bars" />
                 </Button>
                 <Button x:Name="BtnInfo"
+                        Margin="8,0,0,0"
                         Style="{StaticResource Media.IconOnlyButton}"
                         Click="PlaceholderTransport_Click"
                         ToolTip="Now playing details">
