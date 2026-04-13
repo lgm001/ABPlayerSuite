@@ -42,7 +42,7 @@ namespace ABPlayerSuite
                 MediaType = string.IsNullOrEmpty(ext) ? null : ext,
                 Duration = file.Duration,
                 FilePath = path,
-                CoverImage = null,
+                CoverImage = file.CoverImage,
             };
         }
 

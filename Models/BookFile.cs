@@ -10,4 +10,7 @@ public class BookFile
     public int? TrackNumber { get; set; }
     public int? TrackTotal { get; set; }
     public TimeSpan? Duration { get; set; }
+
+    /// <summary>First usable embedded cover from tags (JPEG/PNG/etc. raw bytes), if any.</summary>
+    public byte[]? CoverImage { get; set; }
 }
