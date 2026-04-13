@@ -1,18 +1,44 @@
+using ABPlayerSuite.Annotations;
+
 namespace ABPlayerSuite.Models;
 
 public class BookMetadata
 {
-    // --- Identity ---
+    // --- Identity (tag-mapped) ---
+    [TagMap("©nam", "Title")]
     public string? Title { get; set; }
-    public string? Subtitle { get; set; }
-    public string? Series { get; set; }
-    public int? SeriesIndex { get; set; }
+
+    [TagMap("©ART", "Author / Artist")]
     public string? Author { get; set; }
+
+    [TagMap("aART", "Album Artist (Author)")]
+    public string? AlbumArtist { get; set; }
+
+    [TagMap("----:com.apple.iTunes:NARRATOR", "Narrator")]
     public string? Narrator { get; set; }
-    public string? Publisher { get; set; }
-    public int? PublicationYear { get; set; }
-    public string? Language { get; set; }
+
+    [TagMap("©alb", "Album (Book Title)")]
+    public string? Album { get; set; }
+
+    [TagMap("----:com.apple.iTunes:SERIES", "Series Name")]
+    public string? Series { get; set; }
+
+    [TagMap("----:com.apple.iTunes:SERIES_INDEX", "Series Index")]
+    public int? SeriesIndex { get; set; }
+
+    [TagMap("©day", "Publication Year")]
+    public int? Year { get; set; }
+
+    [TagMap("----:com.apple.iTunes:ISBN", "ISBN")]
     public string? Isbn { get; set; }
+
+    [TagMap("©gen", "Genre")]
+    public string? Genre { get; set; }
+
+    // --- Identity (other) ---
+    public string? Subtitle { get; set; }
+    public string? Publisher { get; set; }
+    public string? Language { get; set; }
 
     // --- Classification ---
     public List<string> Genres { get; set; } = new();

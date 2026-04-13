@@ -37,7 +37,7 @@ namespace ABPlayerSuite
             return new BookMetadata
             {
                 Title = title,
-                Subtitle = !string.IsNullOrWhiteSpace(file.Album) ? file.Album : bookAlbum,
+                Album = !string.IsNullOrWhiteSpace(file.Album) ? file.Album : bookAlbum,
                 Author = file.Artist,
                 MediaType = string.IsNullOrEmpty(ext) ? null : ext,
                 Duration = file.Duration,
