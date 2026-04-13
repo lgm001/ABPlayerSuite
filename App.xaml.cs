@@ -6,7 +6,7 @@ namespace ABPlayerSuite
     {
         protected override void OnStartup(StartupEventArgs e)
         {
-            MahAppsSteelTheme.EnsureInitialDark(this);
+            ThemeManagerEx.EnsureThemeSlot(this);
             base.OnStartup(e);
         }
     }

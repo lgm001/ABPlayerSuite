@@ -20,7 +20,7 @@ namespace ABPlayerSuite
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             _themeToggleIcon = FindThemeToggleSymbol();
-            _isDarkTheme = MahAppsSteelTheme.IsDarkThemeActive();
+            _isDarkTheme = ThemeManagerEx.IsDarkThemeActive();
             SyncThemeToggleIcon();
         }
 
@@ -62,7 +62,7 @@ namespace ABPlayerSuite
         private void ToggleApplicationTheme()
         {
             _isDarkTheme = !_isDarkTheme;
-            MahAppsSteelTheme.Apply(_isDarkTheme);
+            ThemeManagerEx.SetTheme(_isDarkTheme);
             SyncThemeToggleIcon();
         }
 

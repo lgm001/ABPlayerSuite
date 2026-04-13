@@ -19,9 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Theme toggle:** MahApps raises **`ItemInvoked`** for pane items (including options), not **`OptionsItemClick`** in this configuration, so the handler uses **`Menu.ItemInvoked`** with **`IsItemOptions`**.
-- **Theme swap:** **`ThemeManager.ChangeTheme`** without the normal merged MahApps theme produced a blank/black UI. The app again merges **`Dark.Steel.xaml`** in `App.xaml`, and runtime toggling **replaces that merged `ResourceDictionary`** between **`Dark.Steel`** and **`Light.Steel`** pack URIs via **`MahAppsSteelTheme.Apply`**.
-- **Theme toggle (second click):** After the first swap, merged theme dictionaries often have **`Source == null`**, so lookup-by-URI failed and the theme slot was wrong. **`MahAppsSteelTheme`** now tracks the **active `ResourceDictionary` instance** and replaces it by **remove + insert** at its last index.
-- **Theme install:** **`Dark.Steel`** is no longer merged from **`App.xaml`**. **`App.OnStartup`** (before **`base.OnStartup`**) calls **`MahAppsSteelTheme.EnsureInitialDark`**, which **inserts** the dark Steel dictionary once; **`Apply`** then swaps that slot for dark or light Steel pack URIs.
+- **Theme swap:** **`ThemeManagerEx.SetTheme`** assigns **`Application.Current.Resources.MergedDictionaries[2]`** to a new **`ResourceDictionary`** with the **Dark.Steel** or **Light.Steel** pack URI. **`App.OnStartup`** calls **`ThemeManagerEx.EnsureThemeSlot`** so slot 2 is a MahApps Steel theme before the main window runs.
+- **Note:** WPF does not allow **`x:Key`** on dictionaries inside **`MergedDictionaries`** (MC3023). The theme slot uses **`x:Name="ThemeDictionary"`** and an XML comment marking **index 2**.
 
 ## [0.1.0] - 2026-04-13
 
